@@ -42,15 +42,19 @@ Kein Bild wurde falsch gelesen.
 
 ### Katalog Version 2
 
-156 Karten in 13 Editionen mit 195 Quellen. Am 25.12.2026 hat GitHub alle Quellen über YouTubes oEmbed abgefragt: Alle Videos sind vorhanden und zum Einbetten freigegeben. Titel und Kanal passen, vier Abweichungen habe ich einzeln geprüft (bürgerlicher Name, ausgeschriebene Abkürzung, Filmtitel).
+Stand der ersten Prüfung: 156 Karten in 13 Editionen mit 195 Quellen. Am 25.12.2026 hat GitHub alle Quellen über YouTubes oEmbed abgefragt: Alle Videos sind vorhanden und zum Einbetten freigegeben. Titel und Kanal passen, vier Abweichungen habe ich einzeln geprüft (bürgerlicher Name, ausgeschriebene Abkürzung, Filmtitel).
 **Nicht geprüft:** ob die Videos in Deutschland laufen, ob ein Video mit Sprache oder Geräuschen beginnt, und der Klang. Ich konnte nichts anhören. Bei älteren Titeln kann eine Quelle eine spätere Aufnahme derselben Gruppe sein.
-**Jahreszahlen:** Sie stammen aus Allgemeinwissen und stehen auf „offen“. Fünf neue Titel stehen auf „zu prüfen“, weil Album und Single in verschiedenen Jahren erschienen.
+
+### Jahreszahlen, Katalog Version 3
+
+Am 25.12.2026 mit MusicBrainz und Wikidata verglichen. Von den 156 Karten der Version 2 bestätigten beide Datenbanken 129, bei 12 kannte Wikidata das Lied nicht und MusicBrainz bestätigte das Jahr. 15 wichen in mindestens einer Datenbank ab und wurden einzeln geprüft: 14 stimmen, meist lagen Album und Single in verschiedenen Jahren oder die Datenbank meinte eine andere Fassung.
+Bei einer Karte nennen gute Quellen zwei verschiedene Jahre. `PAR-0005` ist deshalb archiviert, `PAR-0013` ersetzt sie und ist von beiden Datenbanken bestätigt. Kein Jahr musste geändert werden. Alle 156 aktiven Karten stehen auf „belegt“ mit Quellenlink.
 
 ### Die zwölf ersten Video-IDs
 
 Am 25.12.2026 lieferte YouTubes oEmbed-Schnittstelle zu allen zwölf IDs Titel und Kanal, beide passen zum Datensatz. Bei Karte 5 heißt der Kanal „Pierre Baigorry“, das ist der bürgerliche Name von Peter Fox.
 Das belegt Existenz und Zuordnung, **nicht** die Abspielbarkeit in Deutschland. Alle Quellen stehen deshalb auf „ungeprüft“.
-Jahreszahlen: Karte 9 ist belegt (Single Dezember 2013). Karte 4 steht auf „zu prüfen“, weil eine frühere Fassung schon 2012 auf YouTube stand. Für die übrigen zehn ist noch kein Beleg hinterlegt.
+Jahreszahlen: Karte 9 ist belegt (Single Dezember 2013). Karte 4 trägt einen Hinweis, weil eine frühere Fassung schon 2012 auf YouTube stand. Die übrigen zehn sind seit Katalog Version 3 belegt.
 
 ## Prüfung der veröffentlichten Seite, 25. Dezember 2026
 

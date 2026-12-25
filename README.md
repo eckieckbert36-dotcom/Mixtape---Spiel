@@ -63,6 +63,18 @@ Läuft eine Quelle nicht, speicherst du am Handy unter *Einstellungen* einen Ber
 Jede Edition ist ein eigener Kartensatz mit eigenem Kürzel, zum Beispiel `DHH` für Deutscher Hip-Hop oder `S80` für die 80er. Je Edition passen 12 Karten auf einen A4-Bogen. Spielt mit einer Edition oder mischt mehrere, beim Scannen ist keine Auswahl nötig.
 Die Kartennummern sind gemischt vergeben und verraten kein Jahr.
 
+## Jahreszahlen prüfen
+
+Auf der Karte steht das Jahr der **ersten Veröffentlichung**, auch wenn das Lied zuerst auf einem Album erschien. Es zählt die Aufnahme, die gespielt wird, nicht eine ältere Fassung anderer Musiker.
+
+*GitHub → Actions → Jahre prüfen → Run workflow* vergleicht den Katalog mit MusicBrainz und Wikidata. Beide sind kostenlos. Bei *karten* kannst du eine Edition oder Kartennummer eintragen. Der Bericht nennt nur Kartennummern:
+
+- **Beide bestätigen:** Das Jahr gilt als belegt.
+- **Nur eine Quelle:** Die andere Datenbank kennt das Lied nicht. Meist reicht das.
+- **Abweichung:** Einzeln nachsehen. Oft liegen Album und Single in verschiedenen Jahren, oder die Datenbank meint eine andere Fassung.
+
+Trag den Beleg in der Verwaltung beim Song ein und setz den Jahresstatus auf „belegt“. Korrigierst du ein Jahr nach dem Druck, zeigt die Verwaltung die nötige Ersatzkarte an.
+
 ## Songs importieren, Backup
 
 - **CSV:** *Import und Backup*. Die Vorschau zeigt Zeilennummern, Fehler und Konflikte. Vorhandene Angaben werden nur mit deinem Haken überschrieben.

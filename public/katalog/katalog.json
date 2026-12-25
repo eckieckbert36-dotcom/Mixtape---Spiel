@@ -1,9 +1,9 @@
 {
  "format": "mixtape-katalog",
  "schema": 1,
- "version": 2,
- "publishedAt": "2026-12-25T09:45:09.902Z",
- "note": "12 neue Editionen, Ersatzquellen für Edition M01",
+ "version": 3,
+ "publishedAt": "2026-12-25T12:10:26.381Z",
+ "note": "Jahreszahlen geprüft, eine Karte der Edition PAR ersetzt",
  "editions": [
   {
    "id": "M01",
@@ -63,7 +63,7 @@
   {
    "id": "PAR",
    "name": "Party und Dance",
-   "lastNumber": 12
+   "lastNumber": 13
   },
   {
    "id": "HIP",
@@ -612,8 +612,8 @@
    "code": "MIX1-PAR-0005",
    "edition": "PAR",
    "songId": "s-bd6c7f5cf3b6",
-   "status": "aktiv",
-   "archivedAt": null,
+   "status": "archiviert",
+   "archivedAt": "2026-12-25T12:10:26.299Z",
    "legacyVideoIds": []
   },
   {
@@ -668,6 +668,14 @@
    "code": "MIX1-PAR-0012",
    "edition": "PAR",
    "songId": "s-2b1b027fa1d3",
+   "status": "aktiv",
+   "archivedAt": null,
+   "legacyVideoIds": []
+  },
+  {
+   "code": "MIX1-PAR-0013",
+   "edition": "PAR",
+   "songId": "s-292731ff743b",
    "status": "aktiv",
    "archivedAt": null,
    "legacyVideoIds": []
@@ -1352,8 +1360,8 @@
    "title": "Help!",
    "year": 1965,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/recording/36747635-46d4-45d5-bcbc-fed49776f878",
    "note": ""
   },
   {
@@ -1362,8 +1370,8 @@
    "title": "Atemlos durch die Nacht",
    "year": 2013,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/release-group/07fac38c-5257-4c2b-a22d-aef34804ddbb",
    "note": ""
   },
   {
@@ -1372,8 +1380,8 @@
    "title": "Empire State of Mind",
    "year": 2009,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/release-group/eb868fd7-c9ca-44b1-b887-b3802492136e",
    "note": ""
   },
   {
@@ -1382,8 +1390,8 @@
    "title": "September",
    "year": 1978,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/release-group/db82fb52-f246-36dc-910a-ba709ed22dea",
    "note": ""
   },
   {
@@ -1392,8 +1400,8 @@
    "title": "Crazy in Love",
    "year": 2003,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/release-group/689d5a05-bbe7-335f-b3e0-1adb557c2393",
    "note": ""
   },
   {
@@ -1402,8 +1410,8 @@
    "title": "Shape of You",
    "year": 2017,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/release-group/1f8730a4-0939-43fe-84c6-1f944e169097",
    "note": ""
   },
   {
@@ -1412,8 +1420,8 @@
    "title": "Crazy",
    "year": 2006,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/release-group/1909298f-1640-3904-adef-e5689f7b1c14",
    "note": ""
   },
   {
@@ -1422,8 +1430,8 @@
    "title": "Hung Up",
    "year": 2005,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/release-group/38042a55-a2db-3bbe-8d69-5e46f8d79dd7",
    "note": ""
   },
   {
@@ -1432,8 +1440,8 @@
    "title": "Major Tom (Völlig losgelöst)",
    "year": 1982,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/release-group/87811378-5303-39f1-994a-b1f6d94e7357",
    "note": ""
   },
   {
@@ -1442,9 +1450,9 @@
    "title": "Da Da Da",
    "year": 1982,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
-   "note": ""
+   "yearStatus": "belegt",
+   "yearSource": "https://en.wikipedia.org/wiki/Trio_(Trio_album)",
+   "note": "Single Februar 1982, erst danach auf dem Album von 1981 ergänzt."
   },
   {
    "id": "s-16059f1c8a15",
@@ -1452,8 +1460,8 @@
    "title": "Can’t Get You Out of My Head",
    "year": 2001,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/recording/0e3fa85f-d573-45bb-8bc3-9bc13ae4de4f",
    "note": ""
   },
   {
@@ -1462,8 +1470,8 @@
    "title": "Remmidemmi (Yippie Yippie Yeah)",
    "year": 2006,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/release-group/7f57c0d8-6646-39b2-856c-89fe9c2197a1",
    "note": ""
   },
   {
@@ -1472,8 +1480,8 @@
    "title": "Wake Me Up",
    "year": 2013,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/release-group/8e2e87ab-8afe-49d3-a770-ae1dec2ead85",
    "note": ""
   },
   {
@@ -1482,8 +1490,8 @@
    "title": "Beautiful Things",
    "year": 2024,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/release-group/f22e11df-598d-48a3-8e5d-893647708c3b",
    "note": ""
   },
   {
@@ -1492,8 +1500,8 @@
    "title": "Every Breath You Take",
    "year": 1983,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/release-group/8c102670-f3d4-45e9-be3b-72c96ef69c88",
    "note": ""
   },
   {
@@ -1502,8 +1510,8 @@
    "title": "Wannabe",
    "year": 1996,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/release-group/b50ee798-2b55-3c1b-9d67-f8d0d8395732",
    "note": ""
   },
   {
@@ -1512,8 +1520,8 @@
    "title": "Sex on Fire",
    "year": 2008,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/release-group/86880905-41c0-3e76-b133-281e546ef970",
    "note": ""
   },
   {
@@ -1522,8 +1530,8 @@
    "title": "Angels",
    "year": 1997,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/release-group/ed4cd22c-6e22-3cdd-a3bb-476965ca74db",
    "note": ""
   },
   {
@@ -1532,8 +1540,8 @@
    "title": "(I Can’t Get No) Satisfaction",
    "year": 1965,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/release-group/05921f17-5bca-44ea-accb-4b288d3fc535",
    "note": ""
   },
   {
@@ -1542,8 +1550,8 @@
    "title": "Good Vibrations",
    "year": 1966,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/release-group/bb5ccf62-9cc8-3aeb-a4be-a380a707eb7a",
    "note": ""
   },
   {
@@ -1552,8 +1560,8 @@
    "title": "Californication",
    "year": 1999,
    "genre": "",
-   "yearStatus": "pruefen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/recording/f11cbdc4-96ca-40fe-acce-1a7a7732b039",
    "note": "Album 1999, Single 2000."
   },
   {
@@ -1562,8 +1570,8 @@
    "title": "We Will Rock You",
    "year": 1977,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://en.wikipedia.org/wiki/We_Will_Rock_You",
    "note": ""
   },
   {
@@ -1572,8 +1580,8 @@
    "title": "Hot Stuff",
    "year": 1979,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/release-group/f312446e-bb18-43a3-8af0-2cdbc2f98e19",
    "note": ""
   },
   {
@@ -1582,8 +1590,8 @@
    "title": "Another Brick in the Wall, Part 2",
    "year": 1979,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/recording/8d19e450-5e16-4bad-822a-c52e4177143f",
    "note": ""
   },
   {
@@ -1592,8 +1600,18 @@
    "title": "Highway to Hell",
    "year": 1979,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/release-group/11019e1c-7eb7-4aaa-a69f-b2b342e3c32f",
+   "note": ""
+  },
+  {
+   "id": "s-292731ff743b",
+   "artist": "Daft Punk",
+   "title": "One More Time",
+   "year": 2000,
+   "genre": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/release-group/1f63ade9-c584-37c3-84b2-930a7d5c353b",
    "note": ""
   },
   {
@@ -1602,8 +1620,8 @@
    "title": "Sweet Caroline",
    "year": 1969,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/release-group/735ba6b7-a1f0-4663-9989-ae88c4fef00c",
    "note": ""
   },
   {
@@ -1612,8 +1630,8 @@
    "title": "MfG – Mit freundlichen Grüßen",
    "year": 1999,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/release-group/5e1349c6-9c07-376a-a0be-3a8b2ce4d9bd",
    "note": ""
   },
   {
@@ -1622,8 +1640,8 @@
    "title": "Gangnam Style",
    "year": 2012,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/release-group/101d1723-bf41-4e22-bd0b-5ad980ef4808",
    "note": ""
   },
   {
@@ -1632,8 +1650,8 @@
    "title": "Rhythm Is a Dancer",
    "year": 1992,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/release-group/0308a8c0-74e9-382d-9216-769ae90881ee",
    "note": ""
   },
   {
@@ -1642,8 +1660,8 @@
    "title": "Engel",
    "year": 1997,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/release-group/2e5b3410-480d-3034-ada1-3e9ce459f155",
    "note": ""
   },
   {
@@ -1652,8 +1670,8 @@
    "title": "Espresso",
    "year": 2024,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/release-group/faa3efa0-150a-4394-ae76-a9ddfa13424e",
    "note": ""
   },
   {
@@ -1662,8 +1680,8 @@
    "title": "Viva la Vida",
    "year": 2008,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/release-group/846eecd7-c7fd-38fd-8843-5e6d812208f9",
    "note": ""
   },
   {
@@ -1672,8 +1690,8 @@
    "title": "I Gotta Feeling",
    "year": 2009,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/release-group/a2a0757f-46b4-47d1-b152-e0d34b6f7253",
    "note": ""
   },
   {
@@ -1682,8 +1700,8 @@
    "title": "Chandelier",
    "year": 2014,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/recording/17e15e22-69e8-417d-8e02-1e75b892da3d",
    "note": ""
   },
   {
@@ -1692,8 +1710,8 @@
    "title": "Y.M.C.A.",
    "year": 1978,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/release-group/0cbcc50a-7009-324a-b321-30316b29f75c",
    "note": ""
   },
   {
@@ -1702,8 +1720,8 @@
    "title": "Bad Habits",
    "year": 2021,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/release-group/08a4883b-4a5e-4974-b2bd-f200d9702f89",
    "note": ""
   },
   {
@@ -1712,8 +1730,8 @@
    "title": "Perfekte Welle",
    "year": 2004,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/release-group/268e2a96-de0d-37e0-96b2-4c52971a74fb",
    "note": ""
   },
   {
@@ -1722,8 +1740,8 @@
    "title": "Heat Waves",
    "year": 2020,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/release-group/ee33f9ee-0ac7-43cf-9e56-f1d131a12c35",
    "note": ""
   },
   {
@@ -1732,8 +1750,8 @@
    "title": "Golden",
    "year": 2025,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/release-group/6d6becce-3add-4ba2-9f60-1ca560fbe429",
    "note": ""
   },
   {
@@ -1742,8 +1760,8 @@
    "title": "Lieblingsmensch",
    "year": 2015,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/release-group/1d517b78-084a-4721-a24e-fe7d9c05c31c",
    "note": ""
   },
   {
@@ -1752,9 +1770,9 @@
    "title": "Sweet Child O’ Mine",
    "year": 1987,
    "genre": "",
-   "yearStatus": "pruefen",
-   "yearSource": "",
-   "note": "Album 1987, Single 1988."
+   "yearStatus": "belegt",
+   "yearSource": "https://www.wikidata.org/wiki/Q835013",
+   "note": "Album Juli 1987, Single 1988."
   },
   {
    "id": "s-47175448f884",
@@ -1762,8 +1780,8 @@
    "title": "Mambo No. 5",
    "year": 1999,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/release-group/bc5a25c9-f30e-3c44-8719-be974e17e5b4",
    "note": ""
   },
   {
@@ -1772,8 +1790,8 @@
    "title": "Wildberry Lillet",
    "year": 2022,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/release-group/c2435e97-eb3d-4a9b-b02d-f34d1314a3ca",
    "note": ""
   },
   {
@@ -1782,8 +1800,8 @@
    "title": "Thunderstruck",
    "year": 1990,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/release-group/acca9d82-dd2e-485b-9f26-ff62a801722a",
    "note": ""
   },
   {
@@ -1792,8 +1810,8 @@
    "title": "Seven Nation Army",
    "year": 2003,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/release-group/a0d5a09b-8b6b-32d0-a025-105e68146fa1",
    "note": ""
   },
   {
@@ -1802,8 +1820,8 @@
    "title": "Dragostea din tei",
    "year": 2003,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/recording/3db50625-51cf-4eea-b4de-df99193537ed",
    "note": ""
   },
   {
@@ -1812,8 +1830,8 @@
    "title": "Waterloo",
    "year": 1974,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/recording/2c714862-3095-4112-92ba-1338901cbb88",
    "note": ""
   },
   {
@@ -1822,8 +1840,8 @@
    "title": "Smells Like Teen Spirit",
    "year": 1991,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/release-group/03345972-d2f8-36bb-b49a-03a9ceccb7a7",
    "note": ""
   },
   {
@@ -1832,8 +1850,8 @@
    "title": "Wonderwall",
    "year": 1995,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/release-group/1c6dfb4a-3a45-356a-a368-57b6cef05c9c",
    "note": ""
   },
   {
@@ -1842,9 +1860,9 @@
    "title": "In da Club",
    "year": 2003,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
-   "note": ""
+   "yearStatus": "belegt",
+   "yearSource": "https://en.wikipedia.org/wiki/In_da_Club",
+   "note": "Aufgenommen 2002, veröffentlicht am 7. Januar 2003."
   },
   {
    "id": "s-5f3a461d9049",
@@ -1852,8 +1870,8 @@
    "title": "Haus am See",
    "year": 2008,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/release-group/382a114d-4b5f-4bc6-991b-2e3ed28c7186",
    "note": ""
   },
   {
@@ -1862,8 +1880,8 @@
    "title": "Despacito",
    "year": 2017,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/release-group/288b61d9-0484-4521-b793-1b74d50ad1f1",
    "note": ""
   },
   {
@@ -1872,8 +1890,8 @@
    "title": "Die da!?!",
    "year": 1992,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/release-group/77a170f3-ca5a-3026-9b36-2cd177fd193c",
    "note": ""
   },
   {
@@ -1882,8 +1900,8 @@
    "title": "What a Wonderful World",
    "year": 1967,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://en.wikipedia.org/wiki/What_a_Wonderful_World",
    "note": ""
   },
   {
@@ -1892,8 +1910,8 @@
    "title": "Verdammt, ich lieb’ dich",
    "year": 1990,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/release-group/4c7001c4-f0d2-3b3c-be2e-a21b1e8961c2",
    "note": ""
   },
   {
@@ -1902,8 +1920,8 @@
    "title": "Skandal im Sperrbezirk",
    "year": 1981,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/release-group/274f6c3e-501f-4a94-bbfb-446123b8798e",
    "note": ""
   },
   {
@@ -1912,8 +1930,8 @@
    "title": "APT.",
    "year": 2024,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/release-group/95dc0226-b92f-444e-a503-5ef844f3cff1",
    "note": ""
   },
   {
@@ -1922,8 +1940,8 @@
    "title": "Rasputin",
    "year": 1978,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/release-group/607925d0-5bff-3ec7-b3c8-8c93c6d8d99d",
    "note": ""
   },
   {
@@ -1932,8 +1950,8 @@
    "title": "Westerland",
    "year": 1988,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/release-group/89990162-d745-3529-8a5c-315e6774ffe6",
    "note": ""
   },
   {
@@ -1942,8 +1960,8 @@
    "title": "Zombie",
    "year": 1994,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/release-group/421118d0-f0f1-3b22-8e10-7b27e310e979",
    "note": ""
   },
   {
@@ -1952,8 +1970,8 @@
    "title": "A-N-N-A",
    "year": 1997,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/recording/1ac07918-4e12-4ec9-864d-b3e4b636230a",
    "note": ""
   },
   {
@@ -1962,8 +1980,8 @@
    "title": "Yellow Submarine",
    "year": 1966,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/recording/4ef368ec-1715-488b-9724-1913e01edbae",
    "note": ""
   },
   {
@@ -1972,8 +1990,8 @@
    "title": "Bohemian Rhapsody",
    "year": 1975,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/release-group/361a28b7-4588-44a6-8c96-86c1efb8258f",
    "note": ""
   },
   {
@@ -1982,8 +2000,8 @@
    "title": "U Can’t Touch This",
    "year": 1990,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/release-group/4acd4334-3cf4-3dc9-a7ee-1020c3b54be4",
    "note": ""
   },
   {
@@ -1992,8 +2010,8 @@
    "title": "Sie ist weg",
    "year": 1995,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/release-group/f7f505f3-3e67-3681-85b1-7d06f8b5b9ef",
    "note": ""
   },
   {
@@ -2002,8 +2020,8 @@
    "title": "Calm Down",
    "year": 2022,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/release-group/60119260-23be-45b2-b431-4dd75dd91ea8",
    "note": ""
   },
   {
@@ -2012,8 +2030,8 @@
    "title": "Still D.R.E.",
    "year": 1999,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/release-group/88a858ed-c369-40d0-ad84-28a7d082a579",
    "note": ""
   },
   {
@@ -2022,8 +2040,8 @@
    "title": "Lose Yourself",
    "year": 2002,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/release-group/88df7110-f219-3821-83b8-56443eaa34c3",
    "note": ""
   },
   {
@@ -2032,8 +2050,8 @@
    "title": "Whenever, Wherever",
    "year": 2001,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/release-group/d73d37e9-252c-33f8-b6d9-7b86b929dc59",
    "note": ""
   },
   {
@@ -2042,8 +2060,8 @@
    "title": "Thrift Shop",
    "year": 2012,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/release-group/10cdf553-e53b-491e-b4d6-db5bb69fd6bf",
    "note": ""
   },
   {
@@ -2052,9 +2070,9 @@
    "title": "Ring of Fire",
    "year": 1963,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
-   "note": ""
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/recording/5af8218a-ad90-44b2-b82c-57f10dcc162e",
+   "note": "Eine frühere Fassung einer anderen Interpretin gab es schon vorher. Es zählt diese Aufnahme."
   },
   {
    "id": "s-7f7af153be8f",
@@ -2062,8 +2080,8 @@
    "title": "The Final Countdown",
    "year": 1986,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/release-group/9954c556-3dda-47b2-90fb-ba7f1abb07cc",
    "note": ""
   },
   {
@@ -2072,8 +2090,8 @@
    "title": "Dancing Queen",
    "year": 1976,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/recording/a502f559-f70c-4e0d-a5e5-e0cc319d0bd7",
    "note": ""
   },
   {
@@ -2082,8 +2100,8 @@
    "title": "I Want It That Way",
    "year": 1999,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/release-group/e849bcf2-c581-3b27-98be-a1292754f234",
    "note": ""
   },
   {
@@ -2092,8 +2110,8 @@
    "title": "Flowers",
    "year": 2023,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/release-group/95ff5306-2b74-46c4-9f7a-a9d5c439efa6",
    "note": ""
   },
   {
@@ -2102,8 +2120,8 @@
    "title": "Rehab",
    "year": 2006,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/release-group/aea5b8c0-5e9d-30c1-873b-510f592faa1f",
    "note": ""
   },
   {
@@ -2112,9 +2130,9 @@
    "title": "Wind of Change",
    "year": 1990,
    "genre": "",
-   "yearStatus": "pruefen",
-   "yearSource": "",
-   "note": "Album 1990, Single 1991."
+   "yearStatus": "belegt",
+   "yearSource": "https://en.wikipedia.org/wiki/Crazy_World_(Scorpions_album)",
+   "note": "Album November 1990, Single Januar 1991."
   },
   {
    "id": "s-911b0c1cf7d9",
@@ -2122,8 +2140,8 @@
    "title": "good 4 u",
    "year": 2021,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/release-group/32b48679-cf56-4ad9-9405-bcdb00bd878b",
    "note": ""
   },
   {
@@ -2132,8 +2150,8 @@
    "title": "Eye of the Tiger",
    "year": 1982,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/recording/f5b01d93-637d-46c3-b264-a4309ba12a50",
    "note": ""
   },
   {
@@ -2142,8 +2160,8 @@
    "title": "In the Air Tonight",
    "year": 1981,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/release-group/e5f60d10-2f5d-3890-9e78-453f9b66c22e",
    "note": ""
   },
   {
@@ -2152,9 +2170,9 @@
    "title": "House of the Rising Sun",
    "year": 1964,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
-   "note": ""
+   "yearStatus": "belegt",
+   "yearSource": "https://en.wikipedia.org/wiki/The_House_of_the_Rising_Sun",
+   "note": "Traditional. Es zählt die Aufnahme dieser Gruppe."
   },
   {
    "id": "s-98ef2d5803fb",
@@ -2162,8 +2180,8 @@
    "title": "Mrs. Robinson",
    "year": 1968,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/release-group/9d4e3477-49bf-42a1-87af-374804301db8",
    "note": ""
   },
   {
@@ -2172,8 +2190,8 @@
    "title": "Wake Me Up Before You Go-Go",
    "year": 1984,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/release-group/e56ea208-d428-4335-8826-0dd635420da6",
    "note": ""
   },
   {
@@ -2182,8 +2200,8 @@
    "title": "Barbie Girl",
    "year": 1997,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/release-group/33d83c7d-280e-3ca6-98ff-4e473b4252e8",
    "note": ""
   },
   {
@@ -2192,8 +2210,8 @@
    "title": "Never Gonna Give You Up",
    "year": 1987,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/release-group/3e54dbfa-b99f-4b3d-a4c3-83dca59a12e2",
    "note": ""
   },
   {
@@ -2202,8 +2220,8 @@
    "title": "Yeah!",
    "year": 2004,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/release-group/5f9288b9-4d5d-335c-90ee-c7359db7c5f0",
    "note": ""
   },
   {
@@ -2212,8 +2230,8 @@
    "title": "Nur noch kurz die Welt retten",
    "year": 2011,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/release-group/7909c39d-de07-48b1-a64c-e1da83da18f1",
    "note": ""
   },
   {
@@ -2222,8 +2240,8 @@
    "title": "Tage wie diese",
    "year": 2012,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/release-group/15ebe92e-2004-41be-8311-b638bde54a62",
    "note": ""
   },
   {
@@ -2232,8 +2250,8 @@
    "title": "Hurra die Welt geht unter",
    "year": 2015,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/release-group/0160a81e-c424-4571-b1ef-f9fd8a05c67e",
    "note": ""
   },
   {
@@ -2242,8 +2260,8 @@
    "title": "Happy",
    "year": 2013,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/release-group/79796d6a-eed3-42d3-85fb-1b9a015bc1a8",
    "note": ""
   },
   {
@@ -2252,8 +2270,8 @@
    "title": "Das Model",
    "year": 1978,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/release-group/5ee2c8fa-3b5f-3456-a421-7e2d4838186d",
    "note": ""
   },
   {
@@ -2262,8 +2280,8 @@
    "title": "Alles nur geklaut",
    "year": 1993,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/release-group/b380b808-16e4-3773-b081-139d9c41f41f",
    "note": ""
   },
   {
@@ -2272,8 +2290,8 @@
    "title": "HUMBLE.",
    "year": 2017,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/release-group/6985c51b-7c0c-4339-8001-0cad8114aa58",
    "note": ""
   },
   {
@@ -2282,8 +2300,8 @@
    "title": "Africa",
    "year": 1982,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/release-group/5754545e-891d-4556-bc61-9643ade389c8",
    "note": ""
   },
   {
@@ -2292,8 +2310,8 @@
    "title": "Can’t Help Falling in Love",
    "year": 1961,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://en.wikipedia.org/wiki/Can%27t_Help_Falling_in_Love",
    "note": ""
   },
   {
@@ -2302,8 +2320,8 @@
    "title": "Mensch",
    "year": 2002,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/release-group/fa2b7850-ac77-3952-a4b6-f242a99a370b",
    "note": ""
   },
   {
@@ -2312,8 +2330,8 @@
    "title": "Boulevard of Broken Dreams",
    "year": 2004,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/release-group/719e575e-9abb-3bcb-9e91-e932f81a2e41",
    "note": ""
   },
   {
@@ -2322,8 +2340,8 @@
    "title": "Rolling in the Deep",
    "year": 2010,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/release-group/b5801cd8-c309-48fa-a449-02167a047a17",
    "note": ""
   },
   {
@@ -2332,8 +2350,8 @@
    "title": "Stand By Me",
    "year": 1961,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/release-group/de8807f1-8449-3a8d-937f-c30fd944ebba",
    "note": ""
   },
   {
@@ -2342,8 +2360,8 @@
    "title": "Somebody That I Used to Know",
    "year": 2011,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/release-group/f6ba16a7-2054-4f3f-8dcb-90903cf0e6dd",
    "note": ""
   },
   {
@@ -2352,9 +2370,9 @@
    "title": "Girls Just Want to Have Fun",
    "year": 1983,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
-   "note": ""
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/release-group/5e53792e-0298-3fc1-8371-14b4916beb8e",
+   "note": "Der Autor nahm 1979 eine erste Fassung auf. Es zählt diese Aufnahme."
   },
   {
    "id": "s-b7cb2a5af825",
@@ -2362,8 +2380,8 @@
    "title": "Auf uns",
    "year": 2014,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/release-group/5dc06c81-6499-4ae9-ae70-f50dbea4c976",
    "note": ""
   },
   {
@@ -2372,8 +2390,8 @@
    "title": "Scatman",
    "year": 1994,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/release-group/96440570-6398-3fd6-9f9c-3106216d9643",
    "note": ""
   },
   {
@@ -2382,8 +2400,8 @@
    "title": "Call Me Maybe",
    "year": 2011,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/release-group/09ae8c7a-594a-442c-b5f2-47f3bbfb105a",
    "note": ""
   },
   {
@@ -2392,8 +2410,8 @@
    "title": "Shake It Off",
    "year": 2014,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/release-group/999e9130-0fc3-4667-8455-f283d7f7fabf",
    "note": ""
   },
   {
@@ -2402,8 +2420,8 @@
    "title": "Griechischer Wein",
    "year": 1974,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/recording/c85f1184-9482-4703-a805-b478ebae17c3",
    "note": ""
   },
   {
@@ -2412,9 +2430,9 @@
    "title": "What Is Love",
    "year": 1993,
    "genre": "",
-   "yearStatus": "offen",
+   "yearStatus": "pruefen",
    "yearSource": "",
-   "note": ""
+   "note": "Quellen nennen Dezember 1992 und Januar 1993. Deshalb ersetzt."
   },
   {
    "id": "s-bf00ee71679c",
@@ -2422,9 +2440,9 @@
    "title": "Sweet Dreams (Are Made of This)",
    "year": 1983,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
-   "note": ""
+   "yearStatus": "belegt",
+   "yearSource": "https://en.wikipedia.org/wiki/Sweet_Dreams_(Are_Made_of_This)",
+   "note": "Album und Single Januar 1983."
   },
   {
    "id": "s-bf9c94423a3d",
@@ -2432,8 +2450,8 @@
    "title": "Dreams",
    "year": 1977,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/release-group/7d50a2dc-2715-36b9-8394-ac78e8148b93",
    "note": ""
   },
   {
@@ -2442,8 +2460,8 @@
    "title": "bad guy",
    "year": 2019,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/release-group/a101e74c-a54f-4b90-bec7-d8e3b4d627c9",
    "note": ""
   },
   {
@@ -2452,8 +2470,8 @@
    "title": "Rock Me Amadeus",
    "year": 1985,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/release-group/b6b37ad4-bc57-46d1-b300-25460f4527cd",
    "note": ""
   },
   {
@@ -2462,8 +2480,8 @@
    "title": "Du hast",
    "year": 1997,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/release-group/24d64a0b-a633-3475-b327-3a05a94976c4",
    "note": ""
   },
   {
@@ -2472,8 +2490,8 @@
    "title": "Forever Young",
    "year": 1984,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/release-group/d5732764-0617-4118-bbb4-bff988a9067e",
    "note": ""
   },
   {
@@ -2482,8 +2500,8 @@
    "title": "No Scrubs",
    "year": 1999,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/release-group/9f8bb4f1-256b-4aff-ab50-34abbca09d56",
    "note": ""
   },
   {
@@ -2492,8 +2510,8 @@
    "title": "Gangsta’s Paradise",
    "year": 1995,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/release-group/02994ff3-e782-30da-9d57-1f35d67a2c67",
    "note": ""
   },
   {
@@ -2502,8 +2520,8 @@
    "title": "Back in Black",
    "year": 1980,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/release-group/79c5075c-630c-498d-b7c6-d83b4a982490",
    "note": ""
   },
   {
@@ -2512,8 +2530,8 @@
    "title": "…Baby One More Time",
    "year": 1998,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/release-group/1df6c8f7-331d-3219-9eca-1df97816a937",
    "note": ""
   },
   {
@@ -2522,8 +2540,8 @@
    "title": "Blue (Da Ba Dee)",
    "year": 1998,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/release-group/9eb4d6dd-ac77-3f10-8459-7948471d73e8",
    "note": ""
   },
   {
@@ -2532,8 +2550,8 @@
    "title": "Jein",
    "year": 1996,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/release-group/f3ce4901-d301-3455-a475-83243749e2e1",
    "note": ""
   },
   {
@@ -2542,8 +2560,8 @@
    "title": "Roller",
    "year": 2019,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/release-group/0a68d5c3-f571-4780-9149-cfa35e1c0651",
    "note": ""
   },
   {
@@ -2552,8 +2570,8 @@
    "title": "Komet",
    "year": 2023,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/release-group/4427cc4b-b3c1-46b4-aa78-9629b4ec0cf5",
    "note": ""
   },
   {
@@ -2562,8 +2580,8 @@
    "title": "Bad Moon Rising",
    "year": 1969,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/recording/494c7af6-b4ec-4897-b4c7-4663099377e6",
    "note": ""
   },
   {
@@ -2572,8 +2590,8 @@
    "title": "Applaus, Applaus",
    "year": 2013,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/release-group/fb354793-1fa2-498c-9a62-ed516112a087",
    "note": ""
   },
   {
@@ -2582,8 +2600,8 @@
    "title": "Uptown Funk",
    "year": 2014,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/release-group/bce20d09-d903-4370-8047-0f589a5258c2",
    "note": ""
   },
   {
@@ -2592,8 +2610,8 @@
    "title": "Traum",
    "year": 2014,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/release-group/b160e907-b30e-49e4-8e9a-b6c0a9cb9f99",
    "note": ""
   },
   {
@@ -2602,8 +2620,8 @@
    "title": "Losing My Religion",
    "year": 1991,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/release-group/385d07e2-f888-3fce-b115-b0feadcb2920",
    "note": ""
   },
   {
@@ -2612,8 +2630,8 @@
    "title": "Sonne",
    "year": 2001,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/release-group/a11e02ca-ca35-4ab8-b1cf-0db8fa68b0f8",
    "note": ""
   },
   {
@@ -2622,8 +2640,8 @@
    "title": "Get Lucky",
    "year": 2013,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/release-group/98eb1f5f-a329-4be2-a363-40072bcb07b7",
    "note": ""
   },
   {
@@ -2632,8 +2650,8 @@
    "title": "Hotel California",
    "year": 1976,
    "genre": "",
-   "yearStatus": "pruefen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/release-group/d9797f23-a517-498c-be57-960d656a633f",
    "note": "Album Dezember 1976, Single 1977."
   },
   {
@@ -2642,8 +2660,8 @@
    "title": "Poker Face",
    "year": 2008,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/release-group/df1e409f-5fc6-3235-a509-dbee65ed6e23",
    "note": ""
   },
   {
@@ -2652,8 +2670,8 @@
    "title": "Au revoir",
    "year": 2014,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/release-group/ff13f97e-9e55-44e5-a79b-38fd12530d3d",
    "note": ""
   },
   {
@@ -2662,8 +2680,8 @@
    "title": "As It Was",
    "year": 2022,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/release-group/b800ebe9-970a-4501-93d9-c23ba3c0284e",
    "note": ""
   },
   {
@@ -2672,9 +2690,9 @@
    "title": "Save Your Tears",
    "year": 2020,
    "genre": "",
-   "yearStatus": "pruefen",
-   "yearSource": "",
-   "note": "Album 2020, Single 2021."
+   "yearStatus": "belegt",
+   "yearSource": "https://www.wikidata.org/wiki/Q96405034",
+   "note": "Album März 2020, Single 2021."
   },
   {
    "id": "s-eadb6fab4275",
@@ -2682,8 +2700,8 @@
    "title": "99 Luftballons",
    "year": 1983,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/release-group/5f046368-b7c8-3f4b-9c85-ef2cc5b11af7",
    "note": ""
   },
   {
@@ -2692,8 +2710,8 @@
    "title": "Complicated",
    "year": 2002,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/release-group/8b6931cb-57fb-3ae6-9265-95123cff31ca",
    "note": ""
   },
   {
@@ -2702,8 +2720,8 @@
    "title": "Rocket Man",
    "year": 1972,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/release-group/13412310-2c8e-4db3-8cf8-013e36fded13",
    "note": ""
   },
   {
@@ -2712,8 +2730,8 @@
    "title": "Mr. Brightside",
    "year": 2003,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/release-group/5d59bcbf-94cc-3bd6-a65d-89200d55ba07",
    "note": ""
   },
   {
@@ -2722,8 +2740,8 @@
    "title": "Jump Around",
    "year": 1992,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/recording/e5561cab-8fcd-4042-baf7-1cabe6fdb1a1",
    "note": ""
   },
   {
@@ -2732,8 +2750,8 @@
    "title": "Let It Be",
    "year": 1970,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/release-group/221ff5cc-d3fa-361f-8fa9-667b31a7ef56",
    "note": ""
   },
   {
@@ -2742,8 +2760,8 @@
    "title": "Ordinary",
    "year": 2025,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/release-group/fd4181e0-495b-430d-9751-5d1885f6781e",
    "note": ""
   },
   {
@@ -2752,8 +2770,8 @@
    "title": "Bilder im Kopf",
    "year": 2012,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/recording/e7c4f5b9-2674-43fb-87e3-9c614b9c4f33",
    "note": ""
   },
   {
@@ -2762,8 +2780,8 @@
    "title": "Durch den Monsun",
    "year": 2005,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/release-group/cd57a6b5-8705-3a3f-9721-ec4b318c3940",
    "note": ""
   },
   {
@@ -2772,8 +2790,8 @@
    "title": "Believe",
    "year": 1998,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/release-group/681d0cd9-a862-37d6-9018-fb4e5b280cea",
    "note": ""
   },
   {
@@ -2782,8 +2800,8 @@
    "title": "Stayin’ Alive",
    "year": 1977,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/release-group/f3cc5901-8895-3a8c-ab57-c3485e78ea93",
    "note": ""
   },
   {
@@ -2792,8 +2810,8 @@
    "title": "Levels (Radio Edit)",
    "year": 2011,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/release-group/3ed4cd58-5ef4-4a30-a828-357c102cf4c6",
    "note": ""
   },
   {
@@ -2802,8 +2820,8 @@
    "title": "’54, ’74, ’90, 2006",
    "year": 2006,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/release-group/e064ce55-5e0e-4218-b536-7aa17c8d70d7",
    "note": ""
   },
   {
@@ -2812,8 +2830,8 @@
    "title": "Numb",
    "year": 2003,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/release-group/bf6cfe90-ad3f-3b56-b758-403b442cbb4b",
    "note": ""
   },
   {
@@ -2822,8 +2840,8 @@
    "title": "Stolen Dance",
    "year": 2013,
    "genre": "",
-   "yearStatus": "pruefen",
-   "yearSource": "https://en.wikipedia.org/wiki/Stolen_Dance",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/release-group/074705e8-743c-47f3-81f7-2897878b72c4",
    "note": "Single am 5. April 2013. Eine frühere Fassung stand bereits im September 2012 auf YouTube."
   },
   {
@@ -2832,9 +2850,9 @@
    "title": "Schwarz zu blau",
    "year": 2008,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
-   "note": ""
+   "yearStatus": "belegt",
+   "yearSource": "https://en.wikipedia.org/wiki/Stadtaffe",
+   "note": "Album September 2008, Single Februar 2009."
   },
   {
    "id": "s-m01-0006",
@@ -2842,8 +2860,8 @@
    "title": "Dynamite",
    "year": 2010,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/release-group/cdaf67a5-abc0-48da-a7df-510cc554fed6",
    "note": ""
   },
   {
@@ -2852,8 +2870,8 @@
    "title": "Augenbling",
    "year": 2012,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/release-group/c927e8f5-8c2d-4b7b-9e05-bfe09923d324",
    "note": ""
   },
   {
@@ -2862,8 +2880,8 @@
    "title": "Umbrella",
    "year": 2007,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/release-group/735f045f-55b7-3e3d-ae56-c27dea6a81c8",
    "note": ""
   },
   {
@@ -2882,8 +2900,8 @@
    "title": "Feel Good Inc.",
    "year": 2005,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/release-group/122990dd-643d-4e4e-bc13-a56318d6431b",
    "note": ""
   },
   {
@@ -2892,8 +2910,8 @@
    "title": "Without Me",
    "year": 2002,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/release-group/40f9f74a-ac10-366f-92c7-4b4c1489af0f",
    "note": ""
   },
   {
@@ -2902,8 +2920,8 @@
    "title": "Stressed Out",
    "year": 2015,
    "genre": "",
-   "yearStatus": "offen",
-   "yearSource": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://musicbrainz.org/release-group/9e0b49c8-cebb-4126-bed9-68699ad5e450",
    "note": ""
   }
  ],
@@ -3249,6 +3267,18 @@
    "songId": "s-27e24d9fe07e",
    "type": "youtube",
    "videoId": "l482T0yNkeo",
+   "start": 0,
+   "order": 1,
+   "status": "ungeprueft",
+   "statusAt": null,
+   "statusReason": "",
+   "note": ""
+  },
+  {
+   "id": "q-63c5e80ccdc9",
+   "songId": "s-292731ff743b",
+   "type": "youtube",
+   "videoId": "FGBhQbmPwH8",
    "start": 0,
    "order": 1,
    "status": "ungeprueft",

@@ -1,0 +1,18 @@
+# Vergleicht die Jahreszahlen mit MusicBrainz und Wikidata. Start von Hand: Actions, „Jahre prüfen“,
+# Run workflow. Der Bericht nennt nur Kartennummern. Der Katalog wird nicht verändert.
+name: Jahre prüfen
+on:
+  workflow_dispatch:
+    inputs:
+      karten: { description: 'Edition oder Kartennummern, z. B. S80 oder S80-0001. Leer heißt alle, das dauert etwa 15 Minuten.', required: false }
+permissions: { contents: read }
+jobs:
+  jahre:
+    runs-on: ubuntu-latest
+    timeout-minutes: 58
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - env: { KARTEN: '${{ inputs.karten }}' }
+        run: node tools/jahre-pruefen.mjs
