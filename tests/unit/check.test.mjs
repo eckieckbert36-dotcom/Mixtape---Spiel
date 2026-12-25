@@ -28,6 +28,14 @@ test('Kartencheck: Netz, Fehler 153 und Blockade stoppen, ohne Karten als defekt
   }
   assert.equal((await run({}, { 1: ['a1'], 2: ['b1'], 3: ['c1'] }, { online: () => false })).sum.stoppedBy, 'offline');
 });
+test('Kartencheck: Lehnt YouTube alles ab, endet der Check ohne Defektmeldungen', async () => {
+  const many = Array.from({ length: 20 }, (_, i) => ({ code: `MIX1-T1-${String(i + 1).padStart(4, '0')}`, n: i + 1 })), go = async (ok) => {
+    const l = lab(Object.fromEntries(many.filter((k) => k.n !== ok).map((k) => [`v${k.n}`, ['quelle', 150]]))), reported = [];
+    return { sum: await checkCards(many, { ...l, sourcesOf: (k) => [{ videoId: `v${k.n}` }], report: async (r) => reported.push(r.status) }), reported, tried: l.log.length };
+  };
+  const none = await go(0); assert.deepEqual([none.sum.stoppedBy, none.sum.bad.length, none.reported.length, none.tried], ['alles', 0, 0, 6]);
+  const one = await go(4); assert.deepEqual([one.sum.stoppedBy, one.sum.ok.length, one.sum.bad.length, one.reported.length], [null, 1, 19, 20]);
+});
 test('Kartencheck: Abbruch stoppt den Player', async () => {
   const l = lab({ x: 'still' }); let n = 0;
   assert.equal((await probe(l.adapter, { videoId: 'x' }, { ...l, stopped: () => ++n > 3 })).result, 'abbruch');

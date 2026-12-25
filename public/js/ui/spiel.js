@@ -602,7 +602,11 @@ async function shareReport() {
 // ------------------------------------------------------------------ Kartencheck
 
 let checking = null; // { stop }
-const checkPlayer = new YouTubeAdapter($('check-player'), { muted: true });
+const checkPlayer = new YouTubeAdapter($('check-player'), {
+  muted: true,
+  // Nur zur Fehlersuche: ?diagnose=1 zeigt die Ereignisse des Players unter dem Check.
+  log: new URLSearchParams(location.search).has('diagnose') ? (t) => $('check-diagnose').append(`${(performance.now() / 1000).toFixed(1)} s ${t}\n`) : undefined,
+});
 const numbers = (codes) => codes.map(shortCode).join(', ');
 const reportMap = async () => new Map((await reports.all()).map((r) => [r.id, r]));
 
@@ -678,6 +682,7 @@ $('check-los').onclick = async () => {
   await renderCheckState({
     offline: 'Die Internetverbindung ist abgebrochen. Starte den Check später noch einmal, er macht bei den offenen Karten weiter.',
     netz: 'YouTube ist nicht erreichbar. Vielleicht blockiert ein Werbeblocker den Player.',
+    alles: 'YouTube hat bisher jedes Video abgelehnt. Das liegt wahrscheinlich nicht an den Karten. Prüfe Netz, VPN und Werbeblocker und starte den Check noch einmal.',
     konfig: 'YouTube bekommt keine Herkunftsangabe (Fehler 153). Öffne Mixtape direkt über den HTTPS-Link.',
     blockiert: 'Der Browser hat den automatischen Start blockiert. Tippe noch einmal auf „Kartencheck starten“.',
     abbruch: 'Check beendet. Beim nächsten Mal geht es mit den offenen Karten weiter.',

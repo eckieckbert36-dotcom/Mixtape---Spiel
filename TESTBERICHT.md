@@ -7,7 +7,7 @@ Umgebung der automatischen Tests: Linux-Server ohne Kamera, Lautsprecher und Zug
 
 | Art | Umfang | Ergebnis |
 |---|---|---|
-| Unit-Tests | Codes, Linkprüfung, Katalog, CSV, Wiedergabesteuerung, QR, Werkzeuge | 48 von 48 |
+| Unit-Tests | Codes, Linkprüfung, Katalog, CSV, Wiedergabesteuerung, QR, Werkzeuge | 49 von 49 |
 | Browsertests Spiel | echter Browser, simulierte Kamera, nachgebauter YouTube-Player, echte Wiedergabe lokaler Dateien | 29 von 29 |
 | Browsertests Umdrehen und Kartencheck | echter Browser, nachgebauter YouTube-Player | 6 von 6 |
 | Browsertests Verwaltung | echter Browser, von der Änderung bis zum zweiten Gerät | 8 von 8 |
@@ -63,6 +63,7 @@ Adresse: https://eckieckbert36-dotcom.github.io/Mixtape---Spiel/, geöffnet mit 
 - Erste Rückmeldung von einem Android-Handy: Karte 7 wurde erkannt. Weil der Modus „Alle raten mit“ aktiv war, fehlte dort der Weg zur Musikquelle. Er ist jetzt ergänzt.
 - Ebenfalls behoben: Ein App-Update konnte die Seite neu laden, wenn direkt nach dem Start schon eine Runde begonnen hatte. In 70 von 70 Versuchen kam die neue Version nach Schließen und erneutem Öffnen an. Beim bloßen Neuladen im selben Tab hält Chromium manchmal noch die alte Version.
 
+- Kartencheck auf der veröffentlichten Seite mit echtem YouTube-Player gestartet: Der Player erscheint, Ablehnungen werden erkannt und gezählt. Weil YouTube diesem Testbrowser alles verweigert, ist der Erfolgsfall nur mit nachgebautem Player geprüft. Daraus entstand eine Sicherung: Werden die ersten sechs Karten alle abgelehnt, stoppt der Check und meldet nichts als defekt.
 - Zweite Rückmeldung vom selben Handy: YouTube läuft, aber nicht bei allen zwölf Karten. Alle zwölf haben jetzt zusätzlich das offizielle Video als Ersatzquelle.
 
 ## Offen, nur mit echten Geräten möglich

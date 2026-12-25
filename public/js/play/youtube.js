@@ -28,7 +28,9 @@ export function errorKind(code) {
 export class YouTubeAdapter {
   needsNetwork = true;
 
-  constructor(box, { muted = false } = {}) {
+  /** log: nur zur Fehlersuche mit ?diagnose=1, zeichnet Ereignisse des Players auf. */
+  constructor(box, { muted = false, log = () => {} } = {}) {
+    this.log = log;
     this.box = box; // Element, in dem der Player sitzt
     this.muted = muted; // nur der Kartencheck läuft stumm
     this.player = null;
@@ -53,6 +55,7 @@ export class YouTubeAdapter {
   #begin(job) {
     const { videoId, start = 0 } = job.source;
     job.loadedAt = performance.now();
+    this.log(`lade ${videoId}${this.player ? this.ready ? '' : ' (wartet)' : ' (neuer Player)'}`);
     if (this.player) {
       // Derselbe Player bleibt bestehen. So gilt ein früherer Fingertipp auf vielen
       // Geräten weiter, und es gibt nie zwei Player gleichzeitig.
@@ -71,6 +74,7 @@ export class YouTubeAdapter {
       },
       events: {
         onReady: () => {
+          this.log('bereit');
           this.ready = true;
           // YouTube merkt sich die Lautstärke. Der Spielplayer soll nach einem Check nicht stumm bleiben.
           if (this.muted) this.player.mute(); else this.player.unMute();
@@ -97,6 +101,7 @@ export class YouTubeAdapter {
   }
 
   #onState(s) {
+    this.log(`Zustand ${s}${this.#current() ? '' : ' von anderem Video'}`);
     if (!this.#current()) return;
     const { cb } = this.job;
     this.job.changed = true;
@@ -108,6 +113,7 @@ export class YouTubeAdapter {
 
   #onError(code) {
     const job = this.job;
+    this.log(`Fehler ${code}, Zustand ${this.#state()}, ${this.#current() ? 'aktuell' : 'anderes Video'}`);
     if (!job) return;
     const accept = () => {
       if (this.job === job && this.#current() && ![1, 3].includes(this.#state())) job.cb.error(errorKind(code), code);
