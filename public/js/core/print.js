@@ -10,7 +10,7 @@ export const SHEET = { w: 210, h: 297, cols: 3, rows: 4, card: 65, left: 7.5, to
 export const PER_SHEET = SHEET.cols * SHEET.rows;
 const BLACK = [0, 0, 0], GREY = [0.42, 0.42, 0.42], CUT = [0.6, 0.6, 0.6];
 // Helle Flächen, die auch in Graustufen genug Kontrast zu schwarzer Schrift lassen.
-const TINTS = [[1, 0.78, 0.24], [0.56, 0.78, 1], [1, 0.7, 0.54], [0.8, 0.74, 0.98], [0.86, 0.84, 0.78]];
+const TINTS = [[1, 0.78, 0.24], [0.56, 0.78, 1], [1, 0.7, 0.54], [0.8, 0.74, 0.98], [0.86, 0.84, 0.78], [0.62, 0.9, 0.86], [1, 0.76, 0.88], [0.87, 0.9, 0.5]];
 
 export function cellOrigin(index, side = 'vorn') {
   const row = Math.floor(index / SHEET.cols), col = index % SHEET.cols;
@@ -92,11 +92,21 @@ function drawFront(page, o, card, fonts) {
   drawQR(page, card.code, o.x + (S - q) / 2, o.y + 3.2, q);
   const base = o.y + S - 7;
   drawMark(page, o.x + 6, base - 4.5, 8.4);
-  page.text(card.editionName, o.x + 16.5, base - 0.1, { font: fonts.regular, size: fitOne(fonts.regular, card.editionName, 9, 22) });
-  page.text(shortCode(card.code), o.x + S - 6, base, { font: fonts.extrabold, size: 14, align: 'right' });
+  const code = shortCode(card.code), room = S - 6 - fonts.extrabold.width(code, 14) - 1.5 - 16.5;
+  const name = fitName(fonts.regular, card.editionName, room);
+  name.lines.forEach((l, i) => page.text(l, o.x + 16.5, base - 0.1 - (name.lines.length - 1 - i) * name.size * 0.4, { font: fonts.regular, size: name.size }));
+  page.text(code, o.x + S - 6, base, { font: fonts.extrabold, size: 14, align: 'right' });
 }
 
 const fitOne = (font, text, size, width) => { let s = size; while (s > 5 && font.width(text, s) > width) s -= 0.25; return s; };
+
+/** Name der Edition neben der Kartennummer: eine Zeile, sonst zwei, nie über die Nummer hinaus. */
+export function fitName(font, text, width) {
+  if (font.width(text, 8.5) <= width) return { size: 8.5, lines: [text] };
+  for (let size = 8.5; size > 5; size -= 0.25) { const lines = wrap(font, text, size, width); if (lines.length <= 2 && lines.every((l) => text.includes(l))) return { size, lines }; }
+  const [first, second = ''] = wrap(font, text, 5, width);
+  return { size: 5, lines: [first, `${second} …`] };
+}
 
 function drawBack(page, o, card, fonts, { color }) {
   const S = SHEET.card, pad = 6;
@@ -145,7 +155,8 @@ export async function buildCardsPdf(cards, fontFiles, { color = true, offset = {
   const sheets = Math.ceil(cards.length / PER_SHEET);
   for (let s = 0; s < sheets; s++) {
     const part = cards.slice(s * PER_SHEET, (s + 1) * PER_SHEET);
-    const label = (side) => `Bogen ${s + 1} von ${sheets}, ${side}. Bei 100 % drucken, beidseitig über die lange Kante.`;
+    const names = [...new Set(part.map((k) => k.editionName))];
+    const label = (side) => `${names.length === 1 ? `${names[0]}, ` : ''}Bogen ${s + 1} von ${sheets}, ${side}. Bei 100 % drucken, beidseitig über die lange Kante.`;
     const front = doc.addPage();
     cutLines(front, 'vorn');
     front.text(label('Vorderseite'), SHEET.left, 9.5, { font: fonts.regular, size: 7.5, color: GREY });

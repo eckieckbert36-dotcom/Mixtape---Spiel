@@ -14,6 +14,7 @@ import { Engine } from '../play/engine.js';
 import { YouTubeAdapter } from '../play/youtube.js';
 import { AudioAdapter, testTone } from '../play/audio.js';
 import { files, codeFromFilename } from '../play/dateien.js';
+import { checkCards, stateHere } from '../play/check.js';
 
 // ------------------------------------------------------------------ Zustand
 
@@ -36,7 +37,8 @@ const mode = () => settings.all.mode;
 let view = null;
 function show(name) {
   if (view === 'scanner' && name !== 'scanner') scanner.stop();
-  if (view === 'spiel' && name !== 'spiel') { engine.stop(); hideSolution(); releaseWakeLock(); }
+  if (view === 'spiel' && name !== 'spiel') { clearInterval(turnTimer); engine.stop(); hideSolution(); releaseWakeLock(); }
+  if (view === 'check' && name !== 'check') stopCheck();
   const before = view;
   view = name;
   for (const s of document.querySelectorAll('[data-ansicht]')) s.hidden = s.dataset.ansicht !== name;
@@ -45,6 +47,7 @@ function show(name) {
   if (name === 'nummer') renderNumber();
   if (name === 'einstellungen') renderSettings();
   if (name === 'dateien') renderFiles();
+  if (name === 'check') renderCheck();
   if (name !== 'start' && (before === 'start' || before === null) && history.state?.view !== 'offen') history.pushState({ view: 'offen' }, '');
   const h = document.querySelector(`[data-ansicht="${name}"] h1`);
   if (h && before) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
@@ -57,7 +60,8 @@ const limitText = (s) => (s ? `${s} Sekunden` : 'ganzer Titel');
 
 async function renderStart() {
   const c = index.catalog, n = index.activeCards().length;
-  $('start-edition').textContent = n ? `${c.editions.filter((e) => index.activeCards(e.id).length).map((e) => e.name).join(', ')} mit ${plural(n, 'Karte', 'Karten')}` : 'Noch keine Karten geladen';
+  const names = c.editions.filter((e) => index.activeCards(e.id).length).map((e) => e.name);
+  $('start-edition').textContent = n ? `${names.length > 2 ? `${names.length} Editionen` : names.join(', ')} mit ${plural(n, 'Karte', 'Karten')}` : 'Noch keine Karten geladen';
   $('start-modus').textContent = `${MODE_NAME[mode()] ?? ''}, ${limitText(settings.all.limit)}`;
   $('entwurf-hinweis').hidden = !catalogInfo.draft;
   $('entwurf-hinweis').textContent = 'Entwurf-Vorschau, nur auf diesem Gerät';
@@ -343,18 +347,78 @@ async function startRound(card, video = null) {
     else if (settings.all.testTone) { source = { id: 'testton', type: 'testton', blob: testTone(parseCode(code).number), start: 0 }; isTone = true; }
     else return askForFile(card);
   }
+  // Erst alles nachschlagen, dann umschalten. Sonst wäre kurz der Stand der vorigen Karte zu sehen.
+  const sources = !useYouTube ? [source] : card ? await playableHere(card) : [{ id: null, type: 'youtube', videoId: video.videoId, start: video.start }];
+  if (my !== roundNo) return;
   show('spiel');
   hideSolution();
   current = { card, label: code ? `Karte ${shortCode(code)}` : 'Unbekanntes Video', code, isTone, youtube: useYouTube };
-  document.querySelector('[data-ansicht="spiel"]').classList.toggle('mit-player', useYouTube);
-  $('player').hidden = !useYouTube;
-  $('playerhinweis').hidden = !useYouTube;
+  showPlayer(useYouTube && !settings.all.flip);
   $('loesen').hidden = !card;
   shownUntil = performance.now() + 450;
   setTimeout(() => { if (my === roundNo && view === 'spiel') renderPlay(engine.state); }, 470);
   keepAwake();
-  const sources = !useYouTube ? [source] : card ? index.playable(card) : [{ id: null, type: 'youtube', videoId: video.videoId, start: video.start }];
-  engine.start({ code, sources, adapter: useYouTube ? youtube : audio, limit: settings.all.limit });
+  const begin = () => engine.start({ code, sources, adapter: useYouTube ? youtube : audio, limit: settings.all.limit });
+  if (useYouTube) turnFirst(begin); else begin();
+}
+
+/** Quellen, die auf diesem Gerät zuletzt nicht liefen, rücken nach hinten. Der Katalog bleibt unverändert. */
+async function playableHere(card) {
+  const bad = new Set((await reports.all()).filter((r) => r.status === 'gemeldet').map((r) => r.id));
+  const isBad = (q) => bad.has(`${card.code}|${q.videoId}`);
+  const all = index.playable(card);
+  return [...all.filter((q) => !isBad(q)), ...all.filter(isBad)];
+}
+
+// ---- Handy umdrehen: YouTube verlangt beim Abspielen einen sichtbaren Player. Deshalb wird er
+// nie verdeckt. Er erscheint erst nach einer Pause und verschwindet, sobald nichts mehr läuft. ----
+let turnTimer = null, lastPhase = null;
+const turning = () => current?.youtube && settings.all.flip > 0;
+
+function showPlayer(on) {
+  $('player').hidden = !on;
+  $('playerhinweis').hidden = !on;
+  $('playerhinweis').textContent = settings.all.flip ? 'Handy umgedreht lassen, bis die Musik endet.' : 'Nur für die Spielleitung. Bildschirm wegdrehen.';
+  document.querySelector('[data-ansicht="spiel"]').classList.toggle('mit-player', on);
+}
+
+function turnFirst(run) {
+  clearInterval(turnTimer);
+  if (!turning()) return run();
+  const my = roundNo;
+  let left = settings.all.flip;
+  const go = () => {
+    clearInterval(turnTimer);
+    if (my !== roundNo || view !== 'spiel' || !current?.turn) return;
+    current.turn = null;
+    $('loesen').hidden = !current.card || !$('loesung').hidden;
+    showPlayer(true);
+    run();
+  };
+  const tick = () => {
+    if (my !== roundNo || view !== 'spiel') return clearInterval(turnTimer);
+    if (document.hidden) return; // im Hintergrund wird nichts gestartet
+    if (left <= 0) return go();
+    $('spiel-zeit').textContent = `Musik startet in ${plural(left, 'Sekunde', 'Sekunden')}`;
+    left--;
+  };
+  current.turn = go;
+  youtube.warm();
+  showPlayer(false);
+  const root = document.querySelector('[data-ansicht="spiel"]');
+  root.classList.remove('laeuft');
+  root.dataset.phase = 'umdrehen';
+  $('spiel-karte').textContent = `${current.label} erkannt`;
+  $('status-text').textContent = 'Handy umdrehen';
+  $('spiel-status').querySelector('svg').style.display = '';
+  $('status-symbol').setAttribute('href', '#s-kamera');
+  for (const id of ['spiel-hilfe', 'hilfe-knoepfe', 'steuerung', 'loesen']) $(id).hidden = true;
+  $('musik-start').hidden = false;
+  $('musik-start-text').textContent = 'Sofort starten';
+  $('naechste').className = 'knopf still';
+  $('naechste').textContent = 'Nächste Karte';
+  tick();
+  turnTimer = setInterval(tick, 1000);
 }
 
 const time = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
@@ -382,7 +446,13 @@ function describe(s) {
 }
 
 function renderPlay(s) {
-  if (view !== 'spiel' || !current) return;
+  if (view !== 'spiel' || !current || current.turn) return;
+  if (turning()) {
+    showPlayer(!['fertig', 'ende', 'fehler', 'ruhe'].includes(s.phase));
+    // Das Handy liegt umgedreht: Ende und Störung sind fühlbar.
+    if (s.phase !== lastPhase) navigator.vibrate?.({ fertig: [120, 90, 120], ende: [120, 90, 120], fehler: 500, blockiert: 500 }[s.phase] ?? 0);
+  }
+  lastPhase = s.phase;
   const root = document.querySelector('[data-ansicht="spiel"]');
   let [icon, title, help] = describe(s);
   if (s.help) help = s.reason === 'offline' ? 'Die Internetverbindung ist weg. Sobald sie zurück ist, kannst du es erneut versuchen.' : 'Das dauert ungewöhnlich lange. Warte noch kurz oder nutze einen dieser Wege.';
@@ -414,6 +484,7 @@ function renderPlay(s) {
 
   const needsTap = s.phase === 'blockiert' || (s.phase === 'laden' && s.hint && !s.help);
   $('musik-start').hidden = !needsTap;
+  set('musik-start-text', 'Musik starten');
   $('naechste').className = `knopf ${needsTap ? 'still' : 'haupt'}`;
   set('naechste', trouble ? 'Überspringen, nächste Karte' : 'Nächste Karte');
   const playing = ['laeuft', 'puffert'].includes(s.phase);
@@ -424,12 +495,14 @@ function renderPlay(s) {
   $('pause-symbol').setAttribute('href', playing ? '#s-pause' : '#s-play');
 }
 
-$('musik-start').onclick = () => engine.resume();
-$('pause').onclick = () => (['laeuft', 'puffert'].includes(engine.state.phase) ? engine.pause() : engine.resume());
-$('vonvorn').onclick = () => engine.restart();
+// War der Player schon ausgeblendet, gibt es vor dem Weiterspielen wieder Zeit zum Umdrehen.
+const again = (run) => ($('player').hidden && current?.youtube ? turnFirst(run) : run());
+$('musik-start').onclick = () => (current?.turn ? current.turn() : engine.resume());
+$('pause').onclick = () => (['laeuft', 'puffert'].includes(engine.state.phase) ? engine.pause() : again(() => engine.resume()));
+$('vonvorn').onclick = () => again(() => engine.restart());
 $('naechste').onclick = () => openScanner();
-$('nochmal').onclick = () => engine.retry();
-$('andere-quelle').onclick = () => engine.otherSource();
+$('nochmal').onclick = () => again(() => engine.retry());
+$('andere-quelle').onclick = () => again(() => engine.otherSource());
 $('datei-tausch').querySelector('input').onchange = async (e) => {
   const file = e.target.files[0], card = current?.card;
   e.target.value = '';
@@ -469,6 +542,7 @@ document.addEventListener('visibilitychange', () => {
     if (view === 'scanner') scanner.stop();
     // YouTube darf nicht unsichtbar im Hintergrund weiterspielen.
     if (view === 'spiel' && current?.youtube) engine.pause();
+    if (checking) stopCheck();
   } else {
     if (view === 'scanner') openScanner();
     if (view === 'spiel') keepAwake();
@@ -482,6 +556,8 @@ async function renderSettings() {
   for (const r of document.getElementsByName('modus')) r.checked = r.value === mode();
   for (const r of document.getElementsByName('dauer')) r.checked = Number(r.value) === settings.all.limit;
   $('zu-dateien').hidden = mode() !== 'lokal';
+  $('umdrehen-zeile').hidden = $('zum-check').hidden = mode() !== 'youtube';
+  $('umdrehen').checked = settings.all.flip > 0;
   $('kat-text').textContent = `${catalogLine()}.${catalogInfo.error && !catalogInfo.draft ? ` ${catalogInfo.error}` : ''}`;
   $('entwurf-aus').hidden = !catalogInfo.draft;
   $('kat-pruefen').hidden = catalogInfo.draft;
@@ -498,6 +574,8 @@ for (const r of document.getElementsByName('modus')) r.onchange = () => {
 };
 for (const r of document.getElementsByName('dauer')) r.onchange = () => settings.set({ limit: Number(r.value) });
 $('zu-dateien').onclick = () => show('dateien');
+$('umdrehen').onchange = (e) => settings.set({ flip: e.target.checked ? 4 : 0 });
+$('zum-check').onclick = () => show('check');
 $('kat-pruefen').onclick = async () => {
   $('kat-pruefen').disabled = true;
   sessionStarted = false; // hier läuft keine Runde, neue Fassung darf sofort gelten
@@ -513,11 +591,102 @@ $('entwurf-aus').onclick = async () => {
   await refreshCatalog();
   renderSettings();
 };
-$('melde-teilen').onclick = async () => {
+$('melde-teilen').onclick = shareReport;
+async function shareReport() {
   const data = JSON.stringify({ format: 'mixtape-bericht', schema: 1, createdAt: new Date().toISOString(), reports: await reports.all() }, null, 1);
   const file = new File([data], 'Mixtape-Bericht.json', { type: 'application/json' });
   if (navigator.canShare?.({ files: [file] })) { try { await navigator.share({ files: [file] }); return; } catch (e) { if (e.name === 'AbortError') return; } }
   download(file.name, file);
+}
+
+// ------------------------------------------------------------------ Kartencheck
+
+let checking = null; // { stop }
+const checkPlayer = new YouTubeAdapter($('check-player'), {
+  muted: true,
+  // Nur zur Fehlersuche: ?diagnose=1 zeigt die Ereignisse des Players unter dem Check.
+  log: new URLSearchParams(location.search).has('diagnose') ? (t) => $('check-diagnose').append(`${(performance.now() / 1000).toFixed(1)} s ${t}\n`) : undefined,
+});
+const numbers = (codes) => codes.map(shortCode).join(', ');
+const reportMap = async () => new Map((await reports.all()).map((r) => [r.id, r]));
+
+async function checkList() {
+  const map = await reportMap(), only = $('check-offen').checked;
+  const all = index.activeCards($('check-edition').value || undefined);
+  return { all, map, todo: only ? all.filter((k) => stateHere(k, index.sources(k), map) === 'open') : all };
+}
+async function renderCheck() {
+  const keep = $('check-edition').value;
+  $('check-edition').replaceChildren(el('option', { value: '' }, 'Alle Editionen'), ...index.catalog.editions.map((e) => el('option', { value: e.id }, `${e.id}, ${e.name}`)));
+  $('check-edition').value = keep;
+  $('check-start').hidden = false;
+  $('check-lauf').hidden = true;
+  await renderCheckState();
+}
+async function renderCheckState(note = '') {
+  const { all, map, todo } = await checkList();
+  const by = (s) => all.filter((k) => stateHere(k, index.sources(k), map) === s).map((k) => k.code);
+  const ok = by('ok'), bad = by('bad'), open = by('open');
+  $('check-dauer').textContent = todo.length ? `${plural(todo.length, 'Karte', 'Karten')}, etwa ${plural(Math.max(1, Math.round((todo.length * 5) / 60)), 'Minute', 'Minuten')}.` : 'Alle ausgewählten Karten haben schon ein Ergebnis.';
+  $('check-los').disabled = !todo.length;
+  const box = $('check-ergebnis');
+  box.hidden = !(ok.length || bad.length || note);
+  box.replaceChildren(...[
+    el('h2', {}, `${ok.length} von ${all.length} Karten laufen`),
+    note && el('p', { class: 'wichtig' }, note),
+    bad.length > 0 && el('p', {}, el('strong', {}, 'Nicht spielbar: '), numbers(bad)),
+    open.length > 0 && el('p', { class: 'leise' }, open.length === all.length ? 'Noch keine Karte geprüft.' : `Noch offen: ${open.length > 24 ? plural(open.length, 'Karte', 'Karten') : numbers(open)}`),
+    bad.length > 0 && el('button', { class: 'knopf still', onclick: shareReport }, 'Bericht speichern'),
+  ].filter(Boolean));
+}
+$('check-edition').onchange = () => renderCheckState();
+$('check-offen').onchange = () => renderCheckState();
+$('check-ende').onclick = () => stopCheck();
+function stopCheck() { if (checking) { checking.stopped = true; checkPlayer.stop(); } releaseWakeLock(); }
+
+$('check-los').onclick = async () => {
+  if (checking) return;
+  const { todo } = await checkList();
+  if (!todo.length) return;
+  const run = { stopped: false };
+  checking = run;
+  sessionStarted = true;
+  keepAwake();
+  $('check-start').hidden = true;
+  $('check-ergebnis').hidden = true;
+  $('check-lauf').hidden = false;
+  $('check-player').hidden = true;
+  $('check-balken').value = 0;
+  $('check-zahlen').textContent = '';
+  for (let s = 5; s > 0 && !run.stopped; s--) { $('check-titel').textContent = `Handy umdrehen, Start in ${s}`; await new Promise((r) => setTimeout(r, 1000)); }
+  let sum = { stoppedBy: 'abbruch' };
+  if (!run.stopped) {
+    $('check-player').hidden = false;
+    document.querySelector('[data-ansicht="check"]').scrollTop = 0;
+    sum = await checkCards(todo, {
+      adapter: checkPlayer, sourcesOf: (k) => index.playable(k), report: (r) => reports.add(r), stopped: () => run.stopped, online: () => navigator.onLine !== false,
+      onProgress: ({ index: i, total, ok, bad, unclear }) => {
+        $('check-titel').textContent = i < total ? `Karte ${i + 1} von ${total}` : 'Fertig';
+        $('check-balken').value = i / total;
+        $('check-zahlen').textContent = `${ok.length} laufen, ${bad.length} nicht${unclear.length ? `, ${unclear.length} unklar` : ''}`;
+      },
+    });
+  }
+  checking = null;
+  $('check-player').hidden = true;
+  if (view !== 'check') return;
+  releaseWakeLock();
+  if (!run.stopped) navigator.vibrate?.([700, 300, 700, 300, 700]);
+  $('check-lauf').hidden = true;
+  $('check-start').hidden = false;
+  await renderCheckState({
+    offline: 'Die Internetverbindung ist abgebrochen. Starte den Check später noch einmal, er macht bei den offenen Karten weiter.',
+    netz: 'YouTube ist nicht erreichbar. Vielleicht blockiert ein Werbeblocker den Player.',
+    alles: 'YouTube hat bisher jedes Video abgelehnt. Das liegt wahrscheinlich nicht an den Karten. Prüfe Netz, VPN und Werbeblocker und starte den Check noch einmal.',
+    konfig: 'YouTube bekommt keine Herkunftsangabe (Fehler 153). Öffne Mixtape direkt über den HTTPS-Link.',
+    blockiert: 'Der Browser hat den automatischen Start blockiert. Tippe noch einmal auf „Kartencheck starten“.',
+    abbruch: 'Check beendet. Beim nächsten Mal geht es mit den offenen Karten weiter.',
+  }[sum.stoppedBy] ?? (sum.unclear?.length ? `Unklar blieb: ${numbers(sum.unclear)}. Diese Karten bleiben offen.` : ''));
 };
 
 // ------------------------------------------------------------------ Audiodateien

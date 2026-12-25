@@ -42,5 +42,9 @@ for (const [label, fn] of [['Gesperrt', (x) => x.state === 'gesperrt'], ['Nicht 
   const l = out.filter(fn).map((x) => `${x.card} Quelle ${x.order}`);
   if (l.length) lines.push(`${label}: ${l.join(', ')}`);
 }
+const cardsLeft = new Map();
+for (const x of out) cardsLeft.set(x.card, (cardsLeft.get(x.card) ?? false) || ['da', 'unklar'].includes(x.state));
+const dead = [...cardsLeft].filter(([, ok]) => !ok).map(([card]) => card);
+if (dead.length) { lines.push(`Ohne spielbare Quelle: ${dead.join(', ')}`); process.exitCode = 1; }
 console.log(lines.join('\n'));
 if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `## Linkprüfung\n\n${lines.join('\n\n')}\n`);

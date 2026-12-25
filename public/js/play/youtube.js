@@ -28,12 +28,18 @@ export function errorKind(code) {
 export class YouTubeAdapter {
   needsNetwork = true;
 
-  constructor(box) {
+  /** log: nur zur Fehlersuche mit ?diagnose=1, zeichnet Ereignisse des Players auf. */
+  constructor(box, { muted = false, log = () => {} } = {}) {
+    this.log = log;
     this.box = box; // Element, in dem der Player sitzt
+    this.muted = muted; // nur der Kartencheck läuft stumm
     this.player = null;
     this.ready = false;
     this.job = null;
   }
+
+  /** Holt die Schnittstelle vorab, damit nach der Pause sofort Musik kommt. Spielt nichts ab. */
+  warm() { loadApi().catch(() => {}); }
 
   load(source, cb) {
     const job = { source, cb, loadedAt: 0, changed: false };
@@ -49,6 +55,7 @@ export class YouTubeAdapter {
   #begin(job) {
     const { videoId, start = 0 } = job.source;
     job.loadedAt = performance.now();
+    this.log(`lade ${videoId}${this.player ? this.ready ? '' : ' (wartet)' : ' (neuer Player)'}`);
     if (this.player) {
       // Derselbe Player bleibt bestehen. So gilt ein früherer Fingertipp auf vielen
       // Geräten weiter, und es gibt nie zwei Player gleichzeitig.
@@ -67,7 +74,10 @@ export class YouTubeAdapter {
       },
       events: {
         onReady: () => {
+          this.log('bereit');
           this.ready = true;
+          // YouTube merkt sich die Lautstärke. Der Spielplayer soll nach einem Check nicht stumm bleiben.
+          if (this.muted) this.player.mute(); else this.player.unMute();
           const now = this.job;
           if (!now) return this.player.stopVideo();
           if (now !== job) return this.player.loadVideoById({ videoId: now.source.videoId, startSeconds: now.source.start || 0 });
@@ -91,9 +101,12 @@ export class YouTubeAdapter {
   }
 
   #onState(s) {
+    this.log(`Zustand ${s}${this.#current() ? '' : ' von anderem Video'}`);
     if (!this.#current()) return;
     const { cb } = this.job;
     this.job.changed = true;
+    if (s === 1) this.job.failed = undefined;
+    if (s === -1 && this.job.failed !== undefined) return this.#judge(this.job, 400);
     if (s === 1) cb.playing();
     else if (s === 2) cb.paused();
     else if (s === 3) cb.buffering();
@@ -102,15 +115,20 @@ export class YouTubeAdapter {
 
   #onError(code) {
     const job = this.job;
+    this.log(`Fehler ${code}, Zustand ${this.#state()}, ${this.#current() ? 'aktuell' : 'anderes Video'}`);
     if (!job) return;
-    const accept = () => {
-      if (this.job === job && this.#current() && ![1, 3].includes(this.#state())) job.cb.error(errorKind(code), code);
-    };
-    // Direkt nach einem Wechsel kann noch ein Fehler des alten Videos eintreffen.
-    // Dann kurz warten und nur gelten lassen, wenn das neue Video nicht läuft.
-    const age = performance.now() - job.loadedAt;
-    if (!job.changed && age < 400) setTimeout(accept, 400 - age);
-    else accept();
+    // Beim ersten Video steht der Player dann auf -1. Bei jedem weiteren meldet YouTube den Fehler
+    // noch während des Ladens (Zustand 3) und geht erst danach auf -1. Umgekehrt kann direkt nach
+    // einem Wechsel ein Fehler des alten Videos eintreffen. Deshalb kurz warten und nur gelten
+    // lassen, wenn das neue Video dann weder lädt noch läuft.
+    job.failed = code;
+    this.#judge(job, job.changed || performance.now() - job.loadedAt >= 400 ? 0 : 400);
+  }
+
+  #judge(job, ms) {
+    setTimeout(() => {
+      if (this.job === job && job.failed !== undefined && this.#current() && ![1, 3].includes(this.#state())) { const code = job.failed; job.failed = undefined; job.cb.error(errorKind(code), code); }
+    }, ms);
   }
 
   play() { if (this.ready) this.player.playVideo(); }
