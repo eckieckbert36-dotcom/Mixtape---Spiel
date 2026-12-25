@@ -1,6 +1,9 @@
 # Mixtape
 
 Web-App für eigene QR-Musikkarten: scannen, hören, raten, Karten verwalten und drucken.
+**App:** https://eckieckbert36-dotcom.github.io/Mixtape---Spiel/  
+**Verwaltung:** https://eckieckbert36-dotcom.github.io/Mixtape---Spiel/verwaltung.html
+
 Alles läuft im Browser. Es gibt keinen Server mit Datenbank, kein Konto, kein Tracking und keine KI im Betrieb.
 
 ## Schnellstart am PC
