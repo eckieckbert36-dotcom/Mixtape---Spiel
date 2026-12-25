@@ -377,6 +377,19 @@ test('Alle raten mit: Zuordnung, Lückenprüfung, verdeckte Wiedergabe, Neustart
   await p.context().close();
 });
 
+test('fehlende Datei: Musikquelle lässt sich von dort bewusst auf YouTube umstellen', async () => {
+  const p = await handy(cam.browser, s.url, { settings: { mode: 'lokal', cameraOk: true } });
+  await byNumber(p, '7'); await p.waitForSelector('#frage-titel:visible');
+  assert.match(await p.textContent('#frage-text'), /Alle raten mit/);
+  await p.click('#frage-knoepfe >> text=Musikquelle ändern');
+  assert.equal(await p.evaluate(() => typeof YT), 'undefined', 'kein ungefragter Wechsel');
+  await p.click('text=YouTube mit Spielleitung >> visible=true'); await p.click('#youtube-ja');
+  assert.match(await p.textContent('#start-modus'), /YouTube mit Spielleitung/);
+  await byNumber(p, '7'); await p.phase('laeuft');
+  assert.equal(await label(p), 'Karte M01-0007');
+  await p.context().close();
+});
+
 test('Testton ist als solcher beschriftet und meldet keine Quelle als abspielbar', async () => {
   const p = await handy(cam.browser, s.url, { settings: { ...lokal, testTone: true } });
   await byNumber(p, '1'); await p.phase('laeuft');

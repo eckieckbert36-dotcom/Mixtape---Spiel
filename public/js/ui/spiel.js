@@ -322,9 +322,10 @@ function askForFile(card) {
     await files.put(card.code, input.files[0]);
     if (view === 'frage') startRound(card);
   };
-  ask(`Karte ${shortCode(card.code)}`, 'Für diese Karte liegt keine Audiodatei auf dem Gerät. Beim Auswählen kann der Dateiname die Lösung verraten.', [
+  ask(`Karte ${shortCode(card.code)}`, 'Im Modus „Alle raten mit“ spielt Mixtape nur eigene Dateien. Für diese Karte liegt keine Audiodatei auf dem Gerät. Beim Auswählen kann der Dateiname die Lösung verraten.', [
     el('label', { class: 'knopf haupt' }, 'Datei auswählen', input),
     button('Karte überspringen', openScanner),
+    button('Musikquelle ändern', () => show('einstellungen')),
   ]);
 }
 

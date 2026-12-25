@@ -8,7 +8,7 @@ Umgebung der automatischen Tests: Linux-Server ohne Kamera, Lautsprecher und Zug
 | Art | Umfang | Ergebnis |
 |---|---|---|
 | Unit-Tests | Codes, Linkprüfung, Katalog, CSV, Wiedergabesteuerung, QR, Werkzeuge | 43 von 43 |
-| Browsertests Spiel | echter Browser, simulierte Kamera, nachgebauter YouTube-Player, echte Wiedergabe lokaler Dateien | 28 von 28 |
+| Browsertests Spiel | echter Browser, simulierte Kamera, nachgebauter YouTube-Player, echte Wiedergabe lokaler Dateien | 29 von 29 |
 | Browsertests Verwaltung | echter Browser, von der Änderung bis zum zweiten Gerät | 8 von 8 |
 | Druck | 12 PDFs, QR-Codes aus gerenderten Pixeln mit OpenCV und ZBar gelesen | 153 von 153 Karten |
 
@@ -52,6 +52,7 @@ Adresse: https://eckieckbert36-dotcom.github.io/Mixtape---Spiel/, geöffnet mit 
 - Der echte YouTube-Player lädt auf der Seite. Der Herkunftsfehler 153 trat nicht auf.
 - **Wiedergabe weiter ungeprüft:** YouTube meldete für die Karten 1 und 2 den Fehler 150. Derselbe Fehler kam auf Googles eigener Demoseite mit Googles Demovideo. YouTube verweigert diesem Testbrowser also die Wiedergabe. Über deine Karten sagt das nichts aus, sie bleiben „ungeprüft“.
 - Dabei gefunden und behoben: Startete der Player vor der Verbindung mit der App, konnte eine frühe Fehlermeldung verloren gehen. Die Ersatzquelle wäre dann nicht von selbst eingesprungen.
+- Erste Rückmeldung von einem Android-Handy: Karte 7 wurde erkannt. Weil der Modus „Alle raten mit“ aktiv war, fehlte dort der Weg zur Musikquelle. Er ist jetzt ergänzt.
 - Ebenfalls behoben: Ein App-Update konnte die Seite neu laden, wenn direkt nach dem Start schon eine Runde begonnen hatte. In 70 von 70 Versuchen kam die neue Version nach Schließen und erneutem Öffnen an. Beim bloßen Neuladen im selben Tab hält Chromium manchmal noch die alte Version.
 
 ## Offen, nur mit echten Geräten möglich

@@ -22,6 +22,7 @@ a { color: var(--himmel); }
 button, input, select, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 :focus-visible { outline: 3px solid var(--himmel); outline-offset: 3px; }
+h1:focus-visible { outline: none; } /* bekommt den Fokus nur für Vorleseprogramme */
 svg { fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 .symbole { position: absolute; }
 .leise { color: var(--leise); font-size: 15px; }
