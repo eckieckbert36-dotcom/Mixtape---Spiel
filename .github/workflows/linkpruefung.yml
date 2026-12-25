@@ -1,0 +1,24 @@
+# Prüft über YouTubes oEmbed-Auskunft, ob alle Videos noch da und zum Einbetten freigegeben sind.
+# Spielt nichts ab. Start von Hand: Actions, „Links prüfen“, Run workflow. Das Ergebnis nennt nur Kartennummern.
+name: Links prüfen
+on:
+  workflow_dispatch: {}
+  push: { branches: [vorbereitung] }
+permissions: { contents: write }
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - if: github.ref_name == 'main'
+        run: node tools/links-pruefen.mjs
+      - if: github.ref_name == 'vorbereitung'
+        run: |
+          node vorbereitung/kandidaten.mjs
+          node tools/links-pruefen.mjs vorbereitung/kandidaten.json vorbereitung/ergebnis.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add vorbereitung/ergebnis.json
+          git commit -m "Linkprüfung [skip ci]" && git push || true
