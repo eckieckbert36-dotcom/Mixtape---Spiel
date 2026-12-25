@@ -32,6 +32,7 @@ export const YT_MOCK = `
       f.width = opt.width; f.height = opt.height; f.allow = 'autoplay';
       mount.replaceWith(f); this.f = f; cfg.players.push(this); cfg.log.push(['neu', opt.videoId, opt.playerVars.origin]);
       this.clock = setInterval(() => { if (this.playing) this.t += 0.1 * (params().tempo || 1); }, 100);
+      if (opt.playerVars.autoplay) this.lost = true;
       setTimeout(() => { this.ready = true; opt.events.onReady({ target: this }); }, 60);
     }
     how() { return params()[this.id] || params()['*'] || 'ok'; }
@@ -39,6 +40,7 @@ export const YT_MOCK = `
     begin(gesture) {
       const g = ++this.gen, how = this.how(); cfg.log.push(['start', this.id, how]);
       const later = (ms, fn) => setTimeout(() => { if (g === this.gen) fn(); }, ms);
+      if (/^err/.test(how) && this.lost) { this.lost = false; return; } // zu früh gestartet, Meldung verloren
       if (/^err/.test(how)) { later(120, () => { this.state = -1; this.opt.events.onStateChange({ data: -1 }); this.opt.events.onError({ data: Number(how.slice(3)) }); }); return; }
       if (how === 'langsam') { later(100, () => this.emit(3)); return; }
       if (how === 'blockiert' && !gesture) { later(120, () => { this.emit(-1); this.opt.events.onAutoplayBlocked({ target: this }); }); return; }

@@ -348,7 +348,7 @@ test('Alle raten mit: Zuordnung, Lückenprüfung, verdeckte Wiedergabe, Neustart
   await p.waitForFunction(() => /^4 von 12/.test(document.getElementById('datei-stand').textContent));
   await assertSecret(p, ['Geheimer Titel', 'ohne Nummer']);
   await p.click('[data-ansicht="dateien"] [data-gehe="start"]');
-  assert.match(await p.textContent('#start-luecke'), /8 Karten/);
+  await p.waitForFunction(() => /8 Karten/.test(document.getElementById('start-luecke').textContent) && !document.getElementById('start-luecke').hidden);
 
   cam.karte('alt-01'); await p.click('#scannen'); await p.phase('laeuft');
   await p.waitForFunction(() => document.getElementById('ton').currentTime > 1);
@@ -446,8 +446,30 @@ test('neue App-Version wartet, bis keine Runde läuft, und gilt beim nächsten S
   await p.waitForFunction(() => navigator.serviceWorker.getRegistration().then((r) => !!r.waiting));
   await p.waitForTimeout(500);
   assert.equal(await p.getAttribute('[data-ansicht="spiel"]', 'data-phase'), 'laeuft', 'Runde läuft weiter');
-  await p.reload(); await p.waitForTimeout(1500); await p.waitForSelector('html[data-bereit]');
-  assert.equal(await stand(), 'App-Stand neuerstand');
+  // App schließen und neu öffnen. Ein Neuladen im selben Tab reicht Chromium nicht immer.
+  const ctx = p.context(); await p.close();
+  const q = await ctx.newPage(); await q.goto(x.url);
+  await q.waitForFunction(() => document.documentElement.dataset.stand === 'neuerstand', null, { timeout: 15000 });
+  assert.match(await q.textContent('#katalog-stand'), /Version 1/);
+  await ctx.close(); x.close();
+});
+
+test('App-Update lädt nicht neu, wenn direkt nach dem Start schon eine Runde begonnen hat', async () => {
+  const x = await site();
+  const p = await handy(cam.browser, x.url);
+  await p.waitForFunction(() => navigator.serviceWorker.controller);
+  const old = /'(.*)'/.exec(fs.readFileSync(path.join(x.dir, 'js/version.js'), 'utf8'))[1];
+  for (const f of ['sw.js', 'js/version.js']) fs.writeFileSync(path.join(x.dir, f), fs.readFileSync(path.join(x.dir, f), 'utf8').replace(old, 'neuerstand'));
+  await p.evaluate(() => navigator.serviceWorker.getRegistration().then((r) => r.update()));
+  await p.waitForFunction(() => navigator.serviceWorker.getRegistration().then((r) => !!r.waiting));
+  await p.addInitScript(() => { // Umschalten künstlich verzögern, damit die Runde sicher vorher beginnt
+    const real = ServiceWorker.prototype.postMessage;
+    ServiceWorker.prototype.postMessage = function (m) { setTimeout(() => real.call(this, m), 1500); };
+  });
+  await p.reload(); await byNumber(p, '2'); await p.phase('laeuft');
+  await p.waitForFunction(() => navigator.serviceWorker.getRegistration().then((r) => !r.waiting));
+  await p.waitForTimeout(1200);
+  assert.equal(await p.getAttribute('[data-ansicht="spiel"]', 'data-phase'), 'laeuft', 'Runde läuft weiter');
   await p.context().close(); x.close();
 });
 

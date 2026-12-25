@@ -2,3 +2,4 @@ node_modules/
 dist/
 katalog-archiv/
 .DS_Store
+__pycache__/

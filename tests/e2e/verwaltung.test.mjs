@@ -84,7 +84,7 @@ test('Prüfungen im Editor, neue Edition, Archivieren ohne Neuvergabe, Rückgän
     await p.fill('#ed-title', t); await p.fill('#ed-artist', 'Jemand'); await p.fill('#ed-year', '19x'); await p.click('#ed-speichern'); assert.match(await p.textContent('#ed-fehler'), /vier Ziffern/);
     await p.fill('#ed-year', '1988');
     await p.click('#ed-quelle-neu'); await p.fill('#ed-quellen input', 'https://evil.example/watch?v=AAAAAAAAAAA'); await p.click('#ed-speichern'); assert.match(await p.textContent('#ed-fehler'), /Quelle 1 ist kein gültiger/);
-    await p.click('#ed-quellen >> text=Entfernen'); await p.click('#ed-speichern'); await note(p, /gespeichert/);
+    await p.click('#ed-quellen >> text=Entfernen'); await p.click('#ed-speichern'); await note(p, t === 'Erster' ? /M02-0001 im Entwurf gespeichert/ : /M02-0002 im Entwurf gespeichert/);
   }
   assert.deepEqual(await p.$$eval('#karten .code', (l) => l.map((x) => x.textContent)), ['M02-0001', 'M02-0002']);
   await p.click('#karten tr:nth-child(2) .song'); await p.click('#ed-archiv'); await note(p, /nie neu vergeben/);

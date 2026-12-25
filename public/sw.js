@@ -13,7 +13,7 @@ self.addEventListener('activate', (e) => {
     .then((keys) => Promise.all(keys.filter((k) => k.startsWith('mixtape-app-') && k !== CACHE).map((k) => caches.delete(k))))
     .then(() => self.clients.claim()));
 });
-self.addEventListener('message', (e) => { if (e.data === 'aktivieren') self.skipWaiting(); });
+self.addEventListener('message', (e) => { if (e.data === 'aktivieren') e.waitUntil(self.skipWaiting()); });
 self.addEventListener('fetch', (e) => {
   const url = new URL(e.request.url);
   if (e.request.method !== 'GET' || url.origin !== location.origin || url.pathname.includes('/katalog/')) return;

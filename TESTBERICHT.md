@@ -1,6 +1,6 @@
 # Testbericht, 25. Dezember 2026
 
-Umgebung: Linux-Server ohne Kamera, Lautsprecher und Zugang zu YouTube. Chromium 159 (Playwright), Node 22, Handyansicht 390 × 780.
+Umgebung der automatischen Tests: Linux-Server ohne Kamera, Lautsprecher und Zugang zu YouTube. Chromium 159 (Playwright), Node 22, Handyansicht 390 × 780.
 **Kein Test lief auf einem echten Handy. Echte YouTube-Wiedergabe wurde nicht getestet.**
 
 ## Bestanden
@@ -8,7 +8,7 @@ Umgebung: Linux-Server ohne Kamera, Lautsprecher und Zugang zu YouTube. Chromium
 | Art | Umfang | Ergebnis |
 |---|---|---|
 | Unit-Tests | Codes, Linkprüfung, Katalog, CSV, Wiedergabesteuerung, QR, Werkzeuge | 43 von 43 |
-| Browsertests Spiel | echter Browser, simulierte Kamera, nachgebauter YouTube-Player, echte Wiedergabe lokaler Dateien | 27 von 27 |
+| Browsertests Spiel | echter Browser, simulierte Kamera, nachgebauter YouTube-Player, echte Wiedergabe lokaler Dateien | 28 von 28 |
 | Browsertests Verwaltung | echter Browser, von der Änderung bis zum zweiten Gerät | 8 von 8 |
 | Druck | 12 PDFs, QR-Codes aus gerenderten Pixeln mit OpenCV und ZBar gelesen | 153 von 153 Karten |
 
@@ -44,6 +44,16 @@ Am 25.12.2026 lieferte YouTubes oEmbed-Schnittstelle zu allen zwölf IDs Titel u
 Das belegt Existenz und Zuordnung, **nicht** die Abspielbarkeit in Deutschland. Alle Quellen stehen deshalb auf „ungeprüft“.
 Jahreszahlen: Karte 9 ist belegt (Single Dezember 2013). Karte 4 steht auf „zu prüfen“, weil eine frühere Fassung schon 2012 auf YouTube stand. Für die übrigen zehn ist noch kein Beleg hinterlegt.
 
+## Prüfung der veröffentlichten Seite, 25. Dezember 2026
+
+Adresse: https://eckieckbert36-dotcom.github.io/Mixtape---Spiel/, geöffnet mit einem Browser im Rechenzentrum, ohne Kamera.
+
+- Der Ablauf auf GitHub baut und veröffentlicht die Seite. Spiel und Verwaltung laden, der Katalog steht auf „Version 1, aktuell“.
+- Der echte YouTube-Player lädt auf der Seite. Der Herkunftsfehler 153 trat nicht auf.
+- **Wiedergabe weiter ungeprüft:** YouTube meldete für die Karten 1 und 2 den Fehler 150. Derselbe Fehler kam auf Googles eigener Demoseite mit Googles Demovideo. YouTube verweigert diesem Testbrowser also die Wiedergabe. Über deine Karten sagt das nichts aus, sie bleiben „ungeprüft“.
+- Dabei gefunden und behoben: Startete der Player vor der Verbindung mit der App, konnte eine frühe Fehlermeldung verloren gehen. Die Ersatzquelle wäre dann nicht von selbst eingesprungen.
+- Ebenfalls behoben: Ein App-Update konnte die Seite neu laden, wenn direkt nach dem Start schon eine Runde begonnen hatte. In 70 von 70 Versuchen kam die neue Version nach Schließen und erneutem Öffnen an. Beim bloßen Neuladen im selben Tab hält Chromium manchmal noch die alte Version.
+
 ## Offen, nur mit echten Geräten möglich
 
 Bitte nach der Veröffentlichung auf einem Android-Handy mit Chrome und einem iPhone mit Safari prüfen:
@@ -55,7 +65,7 @@ Bitte nach der Veröffentlichung auf einem Android-Handy mit Chrome und einem iP
 5. „Alle raten mit“: Was zeigen Sperrbildschirm und Bluetooth-Lautsprecher?
 6. Installation auf dem Home-Bildschirm, Start ohne Netz, Audiodateien nach einem Neustart.
 7. Testbogen drucken: 65 mm und 100 mm nachmessen, Versatz ablesen, Karte scannen.
-8. GitHub-Ablauf einmal durchspielen. Die Datei `.github/workflows/veroeffentlichen.yml` lief noch nie.
+8. Eine Änderung am Katalog über die GitHub-Website veröffentlichen und auf dem Handy prüfen.
 
 Der eingebaute Android-Decoder fehlt in der Testumgebung. Mit `?decoder=eigen` an der Adresse erzwingst du auf jedem Gerät den mitgelieferten Decoder.
 

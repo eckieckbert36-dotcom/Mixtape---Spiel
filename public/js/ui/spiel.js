@@ -608,4 +608,5 @@ setupServiceWorker({
   onWaiting: (activate) => { $('app-neu').hidden = false; $('app-neu').onclick = activate; },
 });
 await refreshed;
+document.documentElement.dataset.stand = BUILD;
 document.documentElement.dataset.bereit = 'ja';

@@ -59,8 +59,10 @@ export class YouTubeAdapter {
     this.box.replaceChildren(mount);
     this.player = new YT.Player(mount, {
       width: '100%', height: '100%', videoId,
+      // Kein autoplay-Parameter: Der Player würde sonst starten, bevor die Ereignisse
+      // verbunden sind, und ein früher Fehler ginge verloren. Gestartet wird in onReady.
       playerVars: {
-        autoplay: 1, playsinline: 1, controls: 1, rel: 0, start: Math.floor(start), hl: 'de',
+        autoplay: 0, playsinline: 1, controls: 1, rel: 0, start: Math.floor(start), hl: 'de',
         origin: location.origin, widget_referrer: location.href,
       },
       events: {
