@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.youtube.com; frame-src https://www.youtube.com; style-src 'self'; img-src 'self' data: blob:; media-src 'self' blob: data:; connect-src 'self'; font-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1c1310">
+<title>Mixtape Verwaltung</title>
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/basis.css">
+<link rel="stylesheet" href="css/verwaltung.css">
+</head>
+<body>
+<header class="oben">
+  <div class="oben-zeile"><h1>Mixtape Verwaltung</h1><a class="knopf still klein" href="./">Zum Spiel</a></div>
+  <p class="stand" id="stand" role="status"></p>
+  <nav class="reiter" aria-label="Bereiche">
+    <button data-reiter="karten">Karten</button><button data-reiter="pruefen">Prüfen <span id="zahl-pruefen"></span></button><button data-reiter="daten">Import und Backup</button><button data-reiter="druck">Drucken</button><button data-reiter="online">Veröffentlichen <span id="zahl-online"></span></button>
+  </nav>
+</header>
+<p class="meldung" id="meldung" role="status" aria-live="polite" hidden></p>
+<main>
+  <section data-bereich="karten" hidden>
+    <div class="leiste">
+      <div class="feld"><label for="edition">Edition</label><select id="edition"></select></div>
+      <div class="feld weit"><label for="suche">Suchen</label><input type="search" id="suche" placeholder="Titel, Interpret, Jahr, Nummer oder Video-ID"></div>
+      <div class="feld"><label for="filter">Anzeigen</label><select id="filter"><option value="aktiv">Aktive Karten</option><option value="offen">Mit offenen Punkten</option><option value="dubletten">Mögliche Dubletten</option><option value="archiv">Archivierte Karten</option></select></div>
+    </div>
+    <div class="aktionen">
+      <button class="knopf haupt klein" id="neue-karte">Neue Karte</button>
+      <button class="knopf still klein" id="neue-edition">Neue Edition</button>
+      <button class="knopf still klein" id="edition-name">Edition umbenennen</button>
+      <button class="knopf still klein" id="auswahl-druck" disabled>Auswahl drucken</button>
+      <button class="knopf still klein" id="zurueck" disabled>Letzte Änderung zurücknehmen</button>
+    </div>
+    <p class="leise" id="karten-zahl"></p>
+    <table class="karten"><thead><tr><th><input type="checkbox" id="alle" aria-label="Alle angezeigten Karten auswählen"></th><th>Karte</th><th>Titel und Interpret</th><th>Jahr</th><th>Quellen</th><th>Offen</th></tr></thead><tbody id="karten"></tbody></table>
+  </section>
+
+  <section data-bereich="pruefen" hidden>
+    <h2>Meldungen aus dem Spiel</h2>
+    <p class="leise">Mixtape merkt sich beim Spielen, welche Quellen liefen und welche nicht. Der Katalog ändert sich erst, wenn du eine Meldung übernimmst.</p>
+    <div class="aktionen"><label class="knopf still klein">Bericht vom Handy laden<input type="file" id="bericht" class="unsichtbar" accept=".json,application/json"></label><button class="knopf still klein" id="alle-uebernehmen">Alle Meldungen übernehmen</button></div>
+    <ul class="liste" id="meldungen"></ul>
+    <h2>Quellen mit Problem oder ohne Prüfung</h2>
+    <ul class="liste" id="quellen"></ul>
+  </section>
+
+  <section data-bereich="daten" hidden>
+    <h2>Songs aus einer Tabelle importieren</h2>
+    <p>Speichere deine Tabelle als CSV. Umlaute, Kommas in Titeln und Semikolon aus deutschem Excel funktionieren.</p>
+    <div class="leiste">
+      <div class="feld"><label for="ziel">Zieledition für Zeilen ohne Kartencode</label><select id="ziel"></select></div>
+      <label class="haken"><input type="checkbox" id="alt"><span>Die erste Video-ID steht schon als Link auf gedruckten Karten. Als Altkennung merken.</span></label>
+    </div>
+    <div class="aktionen"><label class="knopf haupt klein">CSV auswählen<input type="file" id="csv" class="unsichtbar" accept=".csv,.txt,text/csv"></label><button class="knopf still klein" id="vorlage">CSV-Vorlage herunterladen</button></div>
+    <div id="vorschau"></div>
+    <h2>Backup</h2>
+    <p>Das JSON-Backup enthält alles: Karten, Altkennungen, Ersatzquellen, Prüfstände und archivierte Nummern.</p>
+    <div class="aktionen"><button class="knopf still klein" id="json">JSON-Backup speichern</button><button class="knopf still klein" id="csv-export">Als CSV speichern</button><label class="knopf still klein">Backup wiederherstellen<input type="file" id="restore" class="unsichtbar" accept=".json,application/json"></label></div>
+    <div id="restore-vorschau"></div>
+  </section>
+
+  <section data-bereich="druck" hidden>
+    <h2>Karten drucken</h2>
+    <p class="wichtig">Die neuen QR-Codes sind für Mixtape gedacht. In SongSeeker, der Hitster-App oder der normalen Handykamera funktionieren sie möglicherweise nicht. Dafür bleiben sie gültig, auch wenn du Musikquelle oder Website wechselst.</p>
+    <div class="leiste">
+      <div class="feld"><label for="druck-was">Umfang</label><select id="druck-was"></select></div>
+      <div class="feld"><label for="druck-codes">Einzelne Karten</label><input type="text" id="druck-codes" placeholder="M01-0007, M01-0012"></div>
+      <div class="feld"><label for="druck-farbe">Farbe</label><select id="druck-farbe"><option value="farbe">Farbige Jahreszahl</option><option value="sw">Schwarz-weiß</option></select></div>
+    </div>
+    <p id="druck-info"></p>
+    <div class="aktionen"><button class="knopf haupt klein" id="druck-karten">Karten-PDF erstellen</button></div>
+    <p class="leise">Im Druckdialog: A4 hochkant, 100 % oder „Tatsächliche Größe“, beidseitig, über die lange Kante spiegeln.</p>
+    <ul class="liste" id="druck-hinweise"></ul>
+    <h2>Drucker einstellen</h2>
+    <p>Drucke zuerst den Testbogen. Er zeigt, ob Maßstab, Lesbarkeit und Rückseite stimmen.</p>
+    <div class="leiste">
+      <div class="feld"><label for="versatz-x">Rückseite nach rechts (mm)</label><input type="number" id="versatz-x" step="0.5" min="-10" max="10"></div>
+      <div class="feld"><label for="versatz-y">Rückseite nach unten (mm)</label><input type="number" id="versatz-y" step="0.5" min="-10" max="10"></div>
+    </div>
+    <div class="aktionen"><button class="knopf still klein" id="druck-test">Testbogen erstellen</button></div>
+    <h2>Deckblatt</h2>
+    <p>Enthält einen QR-Code, der die App öffnet.</p>
+    <div class="leiste"><div class="feld weit"><label for="app-url">Adresse der App</label><input type="text" id="app-url" inputmode="url"></div></div>
+    <div class="aktionen"><button class="knopf still klein" id="druck-deckblatt">Deckblatt erstellen</button></div>
+  </section>
+
+  <section data-bereich="online" hidden>
+    <h2>Stand</h2>
+    <p id="online-stand"></p>
+    <ul class="liste" id="unterschiede"></ul>
+    <div class="aktionen"><button class="knopf still klein" id="vorschau-spiel">Entwurf im Spiel ausprobieren</button><button class="knopf still klein" id="verwerfen">Entwurf verwerfen</button></div>
+    <h2>Neue Fassung veröffentlichen</h2>
+    <p class="wichtig">Der veröffentlichte Katalog liegt offen im Netz. Titel, Interpreten, Notizen und Links kann jeder lesen, der die Adresse kennt. Audiodateien sind nie enthalten.</p>
+    <div class="feld"><label for="online-notiz">Was hat sich geändert? (freiwillig)</label><input type="text" id="online-notiz" maxlength="120"></div>
+    <ol class="schritte">
+      <li><p>Speichere die neue Katalogdatei auf deinem Gerät.</p><button class="knopf haupt klein" id="datei">katalog.json speichern</button></li>
+      <li><p>Ersetze damit die Datei <code>katalog.json</code> im Ordner <code>katalog</code> deines Webspeichers. Die Anleitung zeigt den Weg über die GitHub-Website.</p></li>
+      <li><p>Prüfe, ob die neue Fassung online ist. Erst dann bekommen andere Geräte sie beim nächsten Start.</p><button class="knopf still klein" id="online-pruefen">Veröffentlichung prüfen</button></li>
+    </ol>
+    <h2>Frühere Fassungen</h2>
+    <p class="leise">Auf diesem Gerät gesehene Fassungen. Wiederherstellen lädt sie als Entwurf, den du dann neu veröffentlichst.</p>
+    <ul class="liste" id="verlauf"></ul>
+  </section>
+</main>
+
+<dialog id="editor" aria-labelledby="ed-titel">
+  <form method="dialog" id="ed-form" novalidate>
+    <header><h2 id="ed-titel"></h2><p class="leise" id="ed-info"></p></header>
+    <div class="ed-felder">
+      <div class="feld weit"><label for="ed-title">Titel</label><input type="text" id="ed-title" autocomplete="off"></div>
+      <div class="feld weit"><label for="ed-artist">Interpret</label><input type="text" id="ed-artist" autocomplete="off"></div>
+      <div class="feld"><label for="ed-year">Jahr der Erstveröffentlichung</label><input type="text" id="ed-year" inputmode="numeric" maxlength="4" autocomplete="off"></div>
+      <div class="feld"><label for="ed-yearStatus">Jahresangabe</label><select id="ed-yearStatus"></select></div>
+      <div class="feld weit"><label for="ed-yearSource">Beleg zum Jahr</label><input type="text" id="ed-yearSource" autocomplete="off"></div>
+      <div class="feld"><label for="ed-genre">Genre</label><input type="text" id="ed-genre" autocomplete="off"></div>
+      <div class="feld"><label for="ed-note">Notiz</label><input type="text" id="ed-note" autocomplete="off"></div>
+    </div>
+    <h3>Musikquellen in dieser Reihenfolge</h3>
+    <div id="ed-quellen"></div>
+    <button type="button" class="knopf still klein" id="ed-quelle-neu">Quelle hinzufügen</button>
+    <div id="ed-hoeren" hidden><div class="player" id="ed-player"></div><p id="ed-hoeren-stand" role="status"></p><div class="aktionen"><button type="button" class="knopf still klein" id="ed-ok">Als abspielbar markieren</button><button type="button" class="knopf still klein" id="ed-defekt">Als defekt markieren</button><button type="button" class="knopf still klein" id="ed-stopp">Vorhören beenden</button></div></div>
+    <div class="feld" id="ed-alt-feld"><label for="ed-alt">Altkennungen (Video-IDs auf schon gedruckten Karten)</label><input type="text" id="ed-alt" autocomplete="off" aria-describedby="ed-alt-hilfe"><p class="leise" id="ed-alt-hilfe">Bleiben beim Tausch einer Quelle erhalten, damit alte Karten weiter funktionieren.</p></div>
+    <p class="fehlertext" id="ed-fehler" role="alert"></p>
+    <footer class="aktionen"><button type="submit" class="knopf haupt klein" id="ed-speichern">Speichern</button><button type="button" class="knopf still klein" id="ed-abbrechen">Abbrechen</button><button type="button" class="knopf still klein" id="ed-ersatz">Ersatzkarte drucken</button><button type="button" class="knopf still klein" id="ed-archiv"></button></footer>
+  </form>
+</dialog>
+<dialog id="frage" aria-labelledby="frage-titel"><form method="dialog"><h2 id="frage-titel"></h2><p id="frage-text"></p><div id="frage-felder"></div><p class="fehlertext" id="frage-fehler" role="alert"></p><footer class="aktionen"><button class="knopf haupt klein" id="frage-ja" value="ja"></button><button class="knopf still klein" value="nein" formnovalidate>Abbrechen</button></footer></form></dialog>
+<script type="module" src="js/ui/verwaltung.js"></script>
+</body>
+</html>

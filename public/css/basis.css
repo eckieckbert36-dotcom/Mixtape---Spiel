@@ -1,0 +1,48 @@
+/* Grundlage für Spiel und Verwaltung. Farben: Eisenoxid-Band, Etikettgelb, Himmelblau.
+   Gelb und Blau bleiben auch bei Rot-Grün-Sehschwäche unterscheidbar. */
+@font-face { font-family: Fira; src: url(../fonts/FiraSans-Regular.woff) format('woff'); font-weight: 400; font-display: swap; }
+@font-face { font-family: Fira; src: url(../fonts/FiraSans-SemiBold.woff) format('woff'); font-weight: 600; font-display: swap; }
+@font-face { font-family: Fira; src: url(../fonts/FiraSans-ExtraBold.woff) format('woff'); font-weight: 800; font-display: swap; }
+
+:root {
+  --band: #1c1310; --gehaeuse: #2d211b; --kante: #917a6b; --etikett: #fbf4ea; --leise: #d3c4b5;
+  --signal: #ffc83d; --auf-signal: #1c1310; --himmel: #9bcdff;
+  --radius: 10px; --luft: 20px;
+  color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; background: var(--band); color: var(--etikett); font: 400 17px/1.45 Fira, system-ui, sans-serif; }
+h1, h2, p, ul, fieldset { margin: 0; padding: 0; border: 0; }
+h1 { font-weight: 800; font-size: 30px; line-height: 1.1; letter-spacing: -.01em; text-wrap: balance; }
+h2, legend { font-weight: 800; font-size: 19px; line-height: 1.2; }
+strong { font-weight: 600; }
+a { color: var(--himmel); }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+:focus-visible { outline: 3px solid var(--himmel); outline-offset: 3px; }
+svg { fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.symbole { position: absolute; }
+.leise { color: var(--leise); font-size: 15px; }
+.unsichtbar { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; clip-path: inset(50%); }
+
+.knopf {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 56px; min-width: 48px; width: 100%;
+  padding: 10px 16px; border-radius: var(--radius); border: 2px solid var(--kante); background: transparent;
+  font-weight: 600; font-size: 18px; line-height: 1.2; text-align: center; text-decoration: none; color: var(--etikett); cursor: pointer;
+}
+.knopf svg { width: 24px; height: 24px; flex: none; }
+.knopf:active { background: var(--gehaeuse); }
+.knopf.haupt { background: var(--signal); border-color: var(--signal); color: var(--auf-signal); min-height: 64px; font-weight: 800; font-size: 21px; }
+.knopf.haupt:active { background: #ffd978; }
+.knopf:disabled { opacity: .5; cursor: default; }
+label.knopf:focus-within { outline: 3px solid var(--himmel); outline-offset: 3px; }
+.rund { width: 52px; height: 52px; flex: none; display: grid; place-items: center; border: 0; border-radius: var(--radius); background: var(--gehaeuse); }
+.rund svg { width: 26px; height: 26px; }
+.feld { display: grid; gap: 6px; }
+.feld label { font-weight: 600; }
+input[type=text], input[type=number], input[type=search], select, textarea {
+  width: 100%; min-height: 52px; padding: 10px 14px; border-radius: var(--radius); border: 2px solid var(--kante); background: var(--gehaeuse); color: var(--etikett);
+}
+input[type=radio], input[type=checkbox] { width: 24px; height: 24px; margin: 0; flex: none; accent-color: var(--signal); }

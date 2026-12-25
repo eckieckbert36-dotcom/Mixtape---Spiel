@@ -1,0 +1,124 @@
+// Offizieller eingebetteter YouTube-Player über die IFrame Player API.
+// Der Player bleibt sichtbar, unverdeckt und bedienbar. Die Schnittstelle wird
+// erst geladen, wenn der YouTube-Modus bewusst gewählt wurde und eine Karte startet.
+// Vorgaben: https://developers.google.com/youtube/terms/required-minimum-functionality
+
+const API = 'https://www.youtube.com/iframe_api';
+let apiPromise = null;
+
+function loadApi() {
+  if (globalThis.YT?.Player) return Promise.resolve();
+  apiPromise ??= new Promise((resolve, reject) => {
+    const tag = document.createElement('script');
+    tag.src = API;
+    globalThis.onYouTubeIframeAPIReady = () => resolve();
+    tag.onerror = () => { apiPromise = null; tag.remove(); reject(new Error('netz')); };
+    document.head.append(tag);
+  });
+  return apiPromise;
+}
+
+/** Fehlercodes der IFrame API. 5 ist ein Playerfehler, 153 eine fehlende Herkunftsangabe. */
+export function errorKind(code) {
+  if ([2, 100, 101, 150].includes(code)) return 'quelle';
+  if (code === 153) return 'konfig';
+  return 'technik';
+}
+
+export class YouTubeAdapter {
+  needsNetwork = true;
+
+  constructor(box) {
+    this.box = box; // Element, in dem der Player sitzt
+    this.player = null;
+    this.ready = false;
+    this.job = null;
+  }
+
+  load(source, cb) {
+    const job = { source, cb, loadedAt: 0, changed: false };
+    this.job = job;
+    // Vorgabe von YouTube: Wiedergabe erst, wenn der Player überwiegend sichtbar ist.
+    this.box.scrollIntoView?.({ block: 'nearest' });
+    loadApi().then(() => { if (this.job === job) this.#begin(job); }, () => { if (this.job === job) cb.error('netz'); });
+    job.timer = setTimeout(() => {
+      if (this.job === job && (!this.ready || [-1, 5].includes(this.#state()))) cb.hint();
+    }, 3000);
+  }
+
+  #begin(job) {
+    const { videoId, start = 0 } = job.source;
+    job.loadedAt = performance.now();
+    if (this.player) {
+      // Derselbe Player bleibt bestehen. So gilt ein früherer Fingertipp auf vielen
+      // Geräten weiter, und es gibt nie zwei Player gleichzeitig.
+      if (this.ready) this.player.loadVideoById({ videoId, startSeconds: start });
+      return;
+    }
+    const mount = document.createElement('div');
+    this.box.replaceChildren(mount);
+    this.player = new YT.Player(mount, {
+      width: '100%', height: '100%', videoId,
+      playerVars: {
+        autoplay: 1, playsinline: 1, controls: 1, rel: 0, start: Math.floor(start), hl: 'de',
+        origin: location.origin, widget_referrer: location.href,
+      },
+      events: {
+        onReady: () => {
+          this.ready = true;
+          const now = this.job;
+          if (!now) return this.player.stopVideo();
+          if (now !== job) return this.player.loadVideoById({ videoId: now.source.videoId, startSeconds: now.source.start || 0 });
+          this.player.playVideo();
+        },
+        onStateChange: ({ data }) => this.#onState(data),
+        onError: ({ data }) => this.#onError(data),
+        onAutoplayBlocked: () => { if (this.#current()) this.job.cb.blocked(); },
+      },
+    });
+  }
+
+  #state() { try { return this.player?.getPlayerState?.() ?? -1; } catch { return -1; } }
+
+  /** Gehört die Rückmeldung zum aktuell gewünschten Video? */
+  #current() {
+    if (!this.job) return false;
+    let id = null;
+    try { id = new URL(this.player.getVideoUrl()).searchParams.get('v'); } catch { /* noch keine Adresse */ }
+    return !id || id === this.job.source.videoId;
+  }
+
+  #onState(s) {
+    if (!this.#current()) return;
+    const { cb } = this.job;
+    this.job.changed = true;
+    if (s === 1) cb.playing();
+    else if (s === 2) cb.paused();
+    else if (s === 3) cb.buffering();
+    else if (s === 0) cb.ended();
+  }
+
+  #onError(code) {
+    const job = this.job;
+    if (!job) return;
+    const accept = () => {
+      if (this.job === job && this.#current() && ![1, 3].includes(this.#state())) job.cb.error(errorKind(code), code);
+    };
+    // Direkt nach einem Wechsel kann noch ein Fehler des alten Videos eintreffen.
+    // Dann kurz warten und nur gelten lassen, wenn das neue Video nicht läuft.
+    const age = performance.now() - job.loadedAt;
+    if (!job.changed && age < 400) setTimeout(accept, 400 - age);
+    else accept();
+  }
+
+  play() { if (this.ready) this.player.playVideo(); }
+  pause() { if (this.ready) this.player.pauseVideo(); }
+  seek(t) { if (this.ready) this.player.seekTo(t, true); }
+  time() { try { return this.player?.getCurrentTime?.() ?? 0; } catch { return 0; } }
+  duration() { try { return this.player?.getDuration?.() ?? 0; } catch { return 0; } }
+  stop() {
+    clearTimeout(this.job?.timer);
+    this.job = null;
+    if (this.ready) try { this.player.stopVideo(); } catch { /* Player nicht bereit */ }
+  }
+}

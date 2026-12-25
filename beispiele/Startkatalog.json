@@ -1,0 +1,404 @@
+{
+ "format": "mixtape-katalog",
+ "schema": 1,
+ "version": 1,
+ "publishedAt": "2026-12-25T00:00:00.000Z",
+ "note": "Startkatalog mit zwölf Karten",
+ "editions": [
+  {
+   "id": "M01",
+   "name": "Mixtape 01",
+   "lastNumber": 12
+  }
+ ],
+ "cards": [
+  {
+   "code": "MIX1-M01-0001",
+   "edition": "M01",
+   "songId": "s-m01-0001",
+   "status": "aktiv",
+   "archivedAt": null,
+   "legacyVideoIds": [
+    "xAgv1mAyxr8"
+   ]
+  },
+  {
+   "code": "MIX1-M01-0002",
+   "edition": "M01",
+   "songId": "s-m01-0002",
+   "status": "aktiv",
+   "archivedAt": null,
+   "legacyVideoIds": [
+    "gOUpBDSeWlA"
+   ]
+  },
+  {
+   "code": "MIX1-M01-0003",
+   "edition": "M01",
+   "songId": "s-m01-0003",
+   "status": "aktiv",
+   "archivedAt": null,
+   "legacyVideoIds": [
+    "5qZQEq_C3vc"
+   ]
+  },
+  {
+   "code": "MIX1-M01-0004",
+   "edition": "M01",
+   "songId": "s-m01-0004",
+   "status": "aktiv",
+   "archivedAt": null,
+   "legacyVideoIds": [
+    "JnYr3wlVF08"
+   ]
+  },
+  {
+   "code": "MIX1-M01-0005",
+   "edition": "M01",
+   "songId": "s-m01-0005",
+   "status": "aktiv",
+   "archivedAt": null,
+   "legacyVideoIds": [
+    "CwYZOdrM52M"
+   ]
+  },
+  {
+   "code": "MIX1-M01-0006",
+   "edition": "M01",
+   "songId": "s-m01-0006",
+   "status": "aktiv",
+   "archivedAt": null,
+   "legacyVideoIds": [
+    "Jp1WLIB9bMU"
+   ]
+  },
+  {
+   "code": "MIX1-M01-0007",
+   "edition": "M01",
+   "songId": "s-m01-0007",
+   "status": "aktiv",
+   "archivedAt": null,
+   "legacyVideoIds": [
+    "5YIIqRFYX5w"
+   ]
+  },
+  {
+   "code": "MIX1-M01-0008",
+   "edition": "M01",
+   "songId": "s-m01-0008",
+   "status": "aktiv",
+   "archivedAt": null,
+   "legacyVideoIds": [
+    "x_GqgW94eSg"
+   ]
+  },
+  {
+   "code": "MIX1-M01-0009",
+   "edition": "M01",
+   "songId": "s-m01-0009",
+   "status": "aktiv",
+   "archivedAt": null,
+   "legacyVideoIds": [
+    "F3bF-iNHxxE"
+   ]
+  },
+  {
+   "code": "MIX1-M01-0010",
+   "edition": "M01",
+   "songId": "s-m01-0010",
+   "status": "aktiv",
+   "archivedAt": null,
+   "legacyVideoIds": [
+    "NxxjLD2pmlk"
+   ]
+  },
+  {
+   "code": "MIX1-M01-0011",
+   "edition": "M01",
+   "songId": "s-m01-0011",
+   "status": "aktiv",
+   "archivedAt": null,
+   "legacyVideoIds": [
+    "tqxRidAWER8"
+   ]
+  },
+  {
+   "code": "MIX1-M01-0012",
+   "edition": "M01",
+   "songId": "s-m01-0012",
+   "status": "aktiv",
+   "archivedAt": null,
+   "legacyVideoIds": [
+    "K1FlAphL2p8"
+   ]
+  }
+ ],
+ "songs": [
+  {
+   "id": "s-m01-0001",
+   "artist": "Avicii",
+   "title": "Levels (Radio Edit)",
+   "year": 2011,
+   "genre": "",
+   "yearStatus": "offen",
+   "yearSource": "",
+   "note": ""
+  },
+  {
+   "id": "s-m01-0002",
+   "artist": "Sportfreunde Stiller",
+   "title": "’54, ’74, ’90, 2006",
+   "year": 2006,
+   "genre": "",
+   "yearStatus": "offen",
+   "yearSource": "",
+   "note": ""
+  },
+  {
+   "id": "s-m01-0003",
+   "artist": "Linkin Park",
+   "title": "Numb",
+   "year": 2003,
+   "genre": "",
+   "yearStatus": "offen",
+   "yearSource": "",
+   "note": ""
+  },
+  {
+   "id": "s-m01-0004",
+   "artist": "Milky Chance",
+   "title": "Stolen Dance",
+   "year": 2013,
+   "genre": "",
+   "yearStatus": "pruefen",
+   "yearSource": "https://en.wikipedia.org/wiki/Stolen_Dance",
+   "note": "Single am 5. April 2013. Eine frühere Fassung stand bereits im September 2012 auf YouTube."
+  },
+  {
+   "id": "s-m01-0005",
+   "artist": "Peter Fox",
+   "title": "Schwarz zu blau",
+   "year": 2008,
+   "genre": "",
+   "yearStatus": "offen",
+   "yearSource": "",
+   "note": ""
+  },
+  {
+   "id": "s-m01-0006",
+   "artist": "Taio Cruz",
+   "title": "Dynamite",
+   "year": 2010,
+   "genre": "",
+   "yearStatus": "offen",
+   "yearSource": "",
+   "note": ""
+  },
+  {
+   "id": "s-m01-0007",
+   "artist": "Seeed",
+   "title": "Augenbling",
+   "year": 2012,
+   "genre": "",
+   "yearStatus": "offen",
+   "yearSource": "",
+   "note": ""
+  },
+  {
+   "id": "s-m01-0008",
+   "artist": "Rihanna feat. Jay-Z",
+   "title": "Umbrella",
+   "year": 2007,
+   "genre": "",
+   "yearStatus": "offen",
+   "yearSource": "",
+   "note": ""
+  },
+  {
+   "id": "s-m01-0009",
+   "artist": "Marteria",
+   "title": "Kids (2 Finger an den Kopf)",
+   "year": 2013,
+   "genre": "",
+   "yearStatus": "belegt",
+   "yearSource": "https://www.qobuz.com/au-en/interpreter/marteria/384577",
+   "note": "Single laut Qobuz am 3. Dezember 2013, Album erst 2014."
+  },
+  {
+   "id": "s-m01-0010",
+   "artist": "Gorillaz feat. De La Soul",
+   "title": "Feel Good Inc.",
+   "year": 2005,
+   "genre": "",
+   "yearStatus": "offen",
+   "yearSource": "",
+   "note": ""
+  },
+  {
+   "id": "s-m01-0011",
+   "artist": "Eminem",
+   "title": "Without Me",
+   "year": 2002,
+   "genre": "",
+   "yearStatus": "offen",
+   "yearSource": "",
+   "note": ""
+  },
+  {
+   "id": "s-m01-0012",
+   "artist": "Twenty One Pilots",
+   "title": "Stressed Out",
+   "year": 2015,
+   "genre": "",
+   "yearStatus": "offen",
+   "yearSource": "",
+   "note": ""
+  }
+ ],
+ "sources": [
+  {
+   "id": "q-m01-0001-1",
+   "songId": "s-m01-0001",
+   "type": "youtube",
+   "videoId": "xAgv1mAyxr8",
+   "start": 0,
+   "order": 1,
+   "status": "ungeprueft",
+   "statusAt": null,
+   "statusReason": "",
+   "note": "Titel und Kanal am 25.12.2026 über YouTube oEmbed abgeglichen. Wiedergabe noch nicht geprüft."
+  },
+  {
+   "id": "q-m01-0002-1",
+   "songId": "s-m01-0002",
+   "type": "youtube",
+   "videoId": "gOUpBDSeWlA",
+   "start": 0,
+   "order": 1,
+   "status": "ungeprueft",
+   "statusAt": null,
+   "statusReason": "",
+   "note": "Titel und Kanal am 25.12.2026 über YouTube oEmbed abgeglichen. Wiedergabe noch nicht geprüft."
+  },
+  {
+   "id": "q-m01-0003-1",
+   "songId": "s-m01-0003",
+   "type": "youtube",
+   "videoId": "5qZQEq_C3vc",
+   "start": 0,
+   "order": 1,
+   "status": "ungeprueft",
+   "statusAt": null,
+   "statusReason": "",
+   "note": "Titel und Kanal am 25.12.2026 über YouTube oEmbed abgeglichen. Wiedergabe noch nicht geprüft."
+  },
+  {
+   "id": "q-m01-0004-1",
+   "songId": "s-m01-0004",
+   "type": "youtube",
+   "videoId": "JnYr3wlVF08",
+   "start": 0,
+   "order": 1,
+   "status": "ungeprueft",
+   "statusAt": null,
+   "statusReason": "",
+   "note": "Titel und Kanal am 25.12.2026 über YouTube oEmbed abgeglichen. Wiedergabe noch nicht geprüft."
+  },
+  {
+   "id": "q-m01-0005-1",
+   "songId": "s-m01-0005",
+   "type": "youtube",
+   "videoId": "CwYZOdrM52M",
+   "start": 0,
+   "order": 1,
+   "status": "ungeprueft",
+   "statusAt": null,
+   "statusReason": "",
+   "note": "Titel und Kanal am 25.12.2026 über YouTube oEmbed abgeglichen. Wiedergabe noch nicht geprüft."
+  },
+  {
+   "id": "q-m01-0006-1",
+   "songId": "s-m01-0006",
+   "type": "youtube",
+   "videoId": "Jp1WLIB9bMU",
+   "start": 0,
+   "order": 1,
+   "status": "ungeprueft",
+   "statusAt": null,
+   "statusReason": "",
+   "note": "Titel und Kanal am 25.12.2026 über YouTube oEmbed abgeglichen. Wiedergabe noch nicht geprüft."
+  },
+  {
+   "id": "q-m01-0007-1",
+   "songId": "s-m01-0007",
+   "type": "youtube",
+   "videoId": "5YIIqRFYX5w",
+   "start": 0,
+   "order": 1,
+   "status": "ungeprueft",
+   "statusAt": null,
+   "statusReason": "",
+   "note": "Titel und Kanal am 25.12.2026 über YouTube oEmbed abgeglichen. Wiedergabe noch nicht geprüft."
+  },
+  {
+   "id": "q-m01-0008-1",
+   "songId": "s-m01-0008",
+   "type": "youtube",
+   "videoId": "x_GqgW94eSg",
+   "start": 0,
+   "order": 1,
+   "status": "ungeprueft",
+   "statusAt": null,
+   "statusReason": "",
+   "note": "Titel und Kanal am 25.12.2026 über YouTube oEmbed abgeglichen. Wiedergabe noch nicht geprüft."
+  },
+  {
+   "id": "q-m01-0009-1",
+   "songId": "s-m01-0009",
+   "type": "youtube",
+   "videoId": "F3bF-iNHxxE",
+   "start": 0,
+   "order": 1,
+   "status": "ungeprueft",
+   "statusAt": null,
+   "statusReason": "",
+   "note": "Titel und Kanal am 25.12.2026 über YouTube oEmbed abgeglichen. Wiedergabe noch nicht geprüft."
+  },
+  {
+   "id": "q-m01-0010-1",
+   "songId": "s-m01-0010",
+   "type": "youtube",
+   "videoId": "NxxjLD2pmlk",
+   "start": 0,
+   "order": 1,
+   "status": "ungeprueft",
+   "statusAt": null,
+   "statusReason": "",
+   "note": "Titel und Kanal am 25.12.2026 über YouTube oEmbed abgeglichen. Wiedergabe noch nicht geprüft."
+  },
+  {
+   "id": "q-m01-0011-1",
+   "songId": "s-m01-0011",
+   "type": "youtube",
+   "videoId": "tqxRidAWER8",
+   "start": 0,
+   "order": 1,
+   "status": "ungeprueft",
+   "statusAt": null,
+   "statusReason": "",
+   "note": "Titel und Kanal am 25.12.2026 über YouTube oEmbed abgeglichen. Wiedergabe noch nicht geprüft."
+  },
+  {
+   "id": "q-m01-0012-1",
+   "songId": "s-m01-0012",
+   "type": "youtube",
+   "videoId": "K1FlAphL2p8",
+   "start": 0,
+   "order": 1,
+   "status": "ungeprueft",
+   "statusAt": null,
+   "statusReason": "",
+   "note": "Titel und Kanal am 25.12.2026 über YouTube oEmbed abgeglichen. Wiedergabe noch nicht geprüft."
+  }
+ ]
+}

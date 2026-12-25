@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.youtube.com; frame-src https://www.youtube.com; style-src 'self'; img-src 'self' data: blob:; media-src 'self' blob: data:; connect-src 'self'; font-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#1c1310">
+<meta name="description" content="Musikkarten scannen, hören und raten.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mixtape">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<title>Mixtape</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="stylesheet" href="css/basis.css">
+<link rel="stylesheet" href="css/spiel.css">
+</head>
+<body>
+<svg class="symbole" aria-hidden="true" width="0" height="0">
+  <symbol id="s-zahnrad" viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9" /><rect x="13" y="4" width="6" height="6" rx="1"/><rect x="5" y="14" width="6" height="6" rx="1"/></symbol>
+  <symbol id="s-zurueck" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="s-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+  <symbol id="s-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></symbol>
+  <symbol id="s-anfang" viewBox="0 0 24 24"><path d="M6 5v14M19 5v14l-10-7z"/></symbol>
+  <symbol id="s-warnung" viewBox="0 0 24 24"><path d="M12 4L2.8 20h18.4zM12 10v4.5M12 17v.5"/></symbol>
+  <symbol id="s-haken" viewBox="0 0 24 24"><path d="M4.5 12.5l5 5 10-11"/></symbol>
+  <symbol id="s-licht" viewBox="0 0 24 24"><path d="M13 3L6 13h5l-1 8 8-11h-5z"/></symbol>
+  <symbol id="s-kamera" viewBox="0 0 24 24"><path d="M4 9a8 8 0 0114-3l2 2M20 15a8 8 0 01-14 3l-2-2M20 3v5h-5M4 21v-5h5"/></symbol>
+</svg>
+
+<main id="app">
+  <!-- Startansicht -->
+  <section class="ansicht start" data-ansicht="start" hidden>
+    <header class="kopf">
+      <h1>Mixtape</h1>
+      <button class="rund" id="zu-einstellungen" aria-label="Einstellungen"><svg><use href="#s-zahnrad"/></svg></button>
+    </header>
+    <p class="streifen" id="entwurf-hinweis" hidden></p>
+    <div class="start-text">
+      <p id="start-edition"></p>
+      <p class="leise" id="start-modus"></p>
+      <button class="knopf still luecke" id="start-luecke" hidden></button>
+    </div>
+    <div class="daumen">
+      <button class="kassette" id="scannen">
+        <span class="etikett">Karte scannen</span>
+        <svg class="fenster" viewBox="0 0 300 96" aria-hidden="true">
+          <rect class="scheibe" x="1" y="1" width="298" height="94" rx="10"/>
+          <circle class="wickel" cx="88" cy="48" r="44"/><circle class="wickel" cx="212" cy="48" r="30"/>
+          <g class="spule"><rect x="68" y="28" width="40" height="40"/><rect class="innen" x="74" y="34" width="28" height="28"/><rect x="80" y="40" width="16" height="16"/></g>
+          <g class="spule"><rect x="192" y="28" width="40" height="40"/><rect class="innen" x="198" y="34" width="28" height="28"/><rect x="204" y="40" width="16" height="16"/></g>
+        </svg>
+      </button>
+      <button class="knopf still" id="zur-nummer">Nummer eingeben</button>
+      <p class="fuss" id="katalog-stand"></p>
+    </div>
+  </section>
+
+  <!-- Erste Einrichtung -->
+  <section class="ansicht" data-ansicht="modus" hidden>
+    <h1>Wie wollt ihr hören?</h1>
+    <div class="wahl">
+      <button class="karte" id="wahl-youtube"><strong>YouTube mit Spielleitung</strong><span>Eine Person bedient das Handy und sieht dabei möglicherweise die Lösung.</span></button>
+      <button class="karte" id="wahl-lokal"><strong>Alle raten mit</strong><span>Mixtape spielt eigene Audiodateien von diesem Gerät, ohne Titel oder Cover zu zeigen.</span></button>
+    </div>
+    <p class="leise">Du kannst das jederzeit in den Einstellungen ändern.</p>
+  </section>
+
+  <section class="ansicht" data-ansicht="youtube-ok" hidden>
+    <h1>YouTube aktivieren</h1>
+    <ul class="punkte">
+      <li><strong>Du siehst die Lösung.</strong> Der Player zeigt Titel, Bild oder Werbung. Halte den Bildschirm von der Gruppe weg. Auch Sperrbildschirm und Bluetooth-Anzeige können den Titel verraten.</li>
+      <li><strong>Daten gehen an Google.</strong> Sobald eine Karte startet, erhält YouTube deine IP-Adresse, Angaben zu Browser und Gerät und das abgerufene Video und kann Cookies setzen.</li>
+      <li><strong>Nötig sind Internet und ein sichtbarer Player.</strong> Werbung gehört dazu und lässt sich hier nicht überspringen.</li>
+    </ul>
+    <p class="leise">Mixtape nutzt dafür die YouTube-API-Dienste. Mit dem Aktivieren gelten die <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">YouTube-Nutzungsbedingungen</a> und die <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Datenschutzerklärung von Google</a>. Mixtape selbst sammelt keine Daten.</p>
+    <div class="daumen">
+      <button class="knopf haupt" id="youtube-ja">YouTube aktivieren</button>
+      <button class="knopf still" id="youtube-nein">Zurück zur Auswahl</button>
+    </div>
+  </section>
+
+  <section class="ansicht" data-ansicht="kamera-ok" hidden>
+    <h1>Kamera freigeben</h1>
+    <p>Mixtape braucht die Kamera, um den QR-Code auf der Karte zu lesen. Gleich fragt dein Browser nach der Erlaubnis.</p>
+    <p>Die Bilder werden nur auf diesem Gerät ausgewertet, nicht gespeichert und nicht übertragen. Das Mikrofon bleibt aus.</p>
+    <div class="daumen">
+      <button class="knopf haupt" id="kamera-ja">Kamera starten</button>
+      <button class="knopf still" data-gehe="nummer">Nummer eingeben</button>
+      <button class="knopf still" data-gehe="start">Abbrechen</button>
+    </div>
+  </section>
+
+  <!-- Scanner -->
+  <section class="ansicht scanner" data-ansicht="scanner" hidden>
+    <video id="kamera" muted playsinline aria-hidden="true"></video>
+    <div class="scanrahmen" id="scanrahmen"></div>
+    <div class="scankopf">
+      <button class="rund" id="licht" aria-label="Licht einschalten" aria-pressed="false" hidden><svg><use href="#s-licht"/></svg></button>
+      <button class="rund" id="kamera-wechsel" aria-label="Andere Kamera" hidden><svg><use href="#s-kamera"/></svg></button>
+    </div>
+    <div class="scanfuss">
+      <p class="scanmeldung" id="scanmeldung" role="status" aria-live="polite"></p>
+      <div class="paar">
+        <button class="knopf still" id="scan-abbrechen">Abbrechen</button>
+        <button class="knopf still" id="scan-nummer">Nummer eingeben</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="ansicht" data-ansicht="kamera-fehler" hidden>
+    <h1 id="kf-titel"></h1>
+    <p id="kf-text"></p>
+    <ul class="punkte" id="kf-schritte"></ul>
+    <div class="daumen">
+      <button class="knopf haupt" data-gehe="nummer">Nummer eingeben</button>
+      <button class="knopf still" id="kf-nochmal">Kamera erneut versuchen</button>
+      <button class="knopf still" data-gehe="start">Zurück</button>
+    </div>
+  </section>
+
+  <!-- Handeingabe -->
+  <section class="ansicht" data-ansicht="nummer" hidden>
+    <h1>Kartennummer</h1>
+    <form id="nummer-form" class="nummer" novalidate>
+      <div id="edition-wahl" class="feld" hidden><label for="nummer-edition">Edition</label><select id="nummer-edition"></select></div>
+      <div class="feld"><label for="nummer-feld">Nummer von der Karte, zum Beispiel <span id="nummer-beispiel">7</span></label>
+      <input id="nummer-feld" type="text" inputmode="numeric" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" aria-describedby="nummer-fehler"></div>
+      <p class="fehlertext" id="nummer-fehler" role="alert"></p>
+      <div class="daumen">
+        <button class="knopf haupt" type="submit">Musik laden</button>
+        <div class="paar"><button class="knopf still" type="button" id="nummer-scan">Karte scannen</button><button class="knopf still" type="button" data-gehe="start">Abbrechen</button></div>
+      </div>
+    </form>
+  </section>
+
+  <!-- Rückfragen: unbekanntes Video, mehrdeutige Altkennung, fehlende Datei -->
+  <section class="ansicht" data-ansicht="frage" hidden>
+    <h1 id="frage-titel"></h1>
+    <p id="frage-text"></p>
+    <div class="daumen" id="frage-knoepfe"></div>
+  </section>
+
+  <!-- Spiel -->
+  <section class="ansicht spiel" data-ansicht="spiel" hidden>
+    <div class="player" id="player" hidden></div>
+    <p class="leise playerhinweis" id="playerhinweis" hidden>Nur für die Spielleitung. Bildschirm wegdrehen.</p>
+    <div class="spielstand">
+      <p class="kartenname" id="spiel-karte"></p>
+      <p class="status" id="spiel-status" role="status" aria-live="polite"><svg aria-hidden="true"><use id="status-symbol" href="#s-haken"/></svg><span id="status-text"></span></p>
+      <svg class="fenster band" id="band" viewBox="0 0 300 96" aria-hidden="true">
+        <rect class="scheibe" x="1" y="1" width="298" height="94" rx="10"/>
+        <circle class="wickel" id="wickel-l" cx="88" cy="48" r="44"/><circle class="wickel" id="wickel-r" cx="212" cy="48" r="24"/>
+        <g class="spule dreh"><rect x="68" y="28" width="40" height="40"/><rect class="innen" x="74" y="34" width="28" height="28"/><rect x="80" y="40" width="16" height="16"/></g>
+        <g class="spule dreh"><rect x="192" y="28" width="40" height="40"/><rect class="innen" x="198" y="34" width="28" height="28"/><rect x="204" y="40" width="16" height="16"/></g>
+      </svg>
+      <p class="leise" id="spiel-zeit"></p>
+      <p class="hilfe" id="spiel-hilfe" hidden></p>
+      <div class="paar" id="hilfe-knoepfe" hidden>
+        <button class="knopf still" id="nochmal">Erneut versuchen</button>
+        <button class="knopf still" id="andere-quelle">Andere Quelle</button>
+        <label class="knopf still" id="datei-tausch" hidden>Datei auswählen<input type="file" class="unsichtbar" accept="audio/*,.mp3,.m4a,.aac,.wav,.flac,.ogg,.opus"></label>
+      </div>
+    </div>
+    <div class="loesung" id="loesung" hidden></div>
+    <div class="daumen">
+      <button class="textknopf" id="loesen">Lösung anzeigen</button>
+      <button class="knopf haupt" id="musik-start" hidden><svg aria-hidden="true"><use href="#s-play"/></svg>Musik starten</button>
+      <div class="paar" id="steuerung">
+        <button class="knopf still" id="pause"><svg aria-hidden="true"><use id="pause-symbol" href="#s-pause"/></svg><span id="pause-text">Pause</span></button>
+        <button class="knopf still" id="vonvorn"><svg aria-hidden="true"><use href="#s-anfang"/></svg>Von vorn</button>
+      </div>
+      <button class="knopf haupt" id="naechste">Nächste Karte</button>
+    </div>
+  </section>
+
+  <!-- Einstellungen -->
+  <section class="ansicht scrollt" data-ansicht="einstellungen" hidden>
+    <header class="kopf"><button class="rund" data-gehe="start" aria-label="Zurück"><svg><use href="#s-zurueck"/></svg></button><h1>Einstellungen</h1></header>
+    <fieldset class="gruppe"><legend>Musikquelle</legend>
+      <label class="zeile"><input type="radio" name="modus" value="youtube"><span><strong>YouTube mit Spielleitung</strong><small>Eine Person bedient das Handy und sieht möglicherweise die Lösung.</small></span></label>
+      <label class="zeile"><input type="radio" name="modus" value="lokal"><span><strong>Alle raten mit</strong><small>Eigene Audiodateien von diesem Gerät, ohne Titel oder Cover.</small></span></label>
+      <button class="knopf still" id="zu-dateien">Audiodateien zuordnen</button>
+    </fieldset>
+    <fieldset class="gruppe"><legend>Abspieldauer</legend>
+      <div class="segmente">
+        <label><input type="radio" name="dauer" value="15"><span>15 s</span></label>
+        <label><input type="radio" name="dauer" value="30"><span>30 s</span></label>
+        <label><input type="radio" name="dauer" value="60"><span>60 s</span></label>
+        <label><input type="radio" name="dauer" value="0"><span>Ganz</span></label>
+      </div>
+      <p class="leise">Gezählt wird nur die Zeit, in der wirklich Musik läuft.</p>
+    </fieldset>
+    <div class="gruppe"><h2>Katalog</h2>
+      <p id="kat-text"></p>
+      <button class="knopf still" id="kat-pruefen">Nach neuer Version suchen</button>
+      <button class="knopf still" id="entwurf-aus" hidden>Entwurf-Vorschau beenden</button>
+    </div>
+    <div class="gruppe"><h2>Gemeldete Probleme</h2>
+      <p id="melde-text"></p>
+      <button class="knopf still" id="melde-teilen" hidden>Bericht für die Verwaltung speichern</button>
+    </div>
+    <div class="gruppe"><h2>Mehr</h2>
+      <button class="knopf still" data-gehe="info">Datenschutz und Hinweise</button>
+      <a class="knopf still" href="verwaltung.html">Zur Verwaltung</a>
+      <button class="knopf still" id="app-neu" hidden>Neue App-Version laden</button>
+      <p class="leise" id="app-version"></p>
+    </div>
+  </section>
+
+  <!-- Dateien -->
+  <section class="ansicht scrollt" data-ansicht="dateien" hidden>
+    <header class="kopf"><button class="rund" data-gehe="start" aria-label="Zurück"><svg><use href="#s-zurueck"/></svg></button><h1>Audiodateien</h1></header>
+    <p>Die Dateien bleiben auf diesem Gerät. Wer hier zuordnet, kann über Dateinamen die Lösung sehen.</p>
+    <div class="feld" id="datei-edition-feld"><label for="datei-edition">Edition</label><select id="datei-edition"></select></div>
+    <label class="knopf haupt">Dateien auswählen<input id="datei-wahl" type="file" class="unsichtbar" multiple accept="audio/*,.mp3,.m4a,.aac,.wav,.flac,.ogg,.opus"></label>
+    <p class="leise">Heißt eine Datei zum Beispiel M01-0007.mp3, erkennt Mixtape die Karte von selbst.</p>
+    <div id="datei-vorschlag" class="gruppe" hidden></div>
+    <div class="gruppe">
+      <h2 id="datei-stand"></h2>
+      <label class="zeile"><input type="checkbox" id="dateinamen"><span>Dateinamen anzeigen</span></label>
+      <label class="zeile"><input type="checkbox" id="testton"><span><strong>Testton bei fehlender Datei</strong><small>Pieptöne zum Ausprobieren, keine Musik.</small></span></label>
+      <ul class="dateiliste" id="dateiliste"></ul>
+    </div>
+    <p class="leise" id="datei-dauer"></p>
+    <button class="knopf still" id="dateien-loeschen">Alle Zuordnungen löschen</button>
+  </section>
+
+  <!-- Hinweise -->
+  <section class="ansicht scrollt" data-ansicht="info" hidden>
+    <header class="kopf"><button class="rund" data-gehe="einstellungen" aria-label="Zurück"><svg><use href="#s-zurueck"/></svg></button><h1>Datenschutz und Hinweise</h1></header>
+    <h2>Was auf dem Gerät bleibt</h2>
+    <p>Kamerabilder, Audiodateien, Einstellungen und Fehlermeldungen. Mixtape hat kein Konto, kein Tracking und nutzt kein Mikrofon.</p>
+    <h2>Was an Dritte geht</h2>
+    <p>Nur im YouTube-Modus und erst, wenn eine Karte startet: Mixtape nutzt dafür die YouTube-API-Dienste. Google erhält deine IP-Adresse, Angaben zu Browser und Gerät und das abgerufene Video und kann Cookies setzen. Es gelten die <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">YouTube-Nutzungsbedingungen</a> und die <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Datenschutzerklärung von Google</a>. Wer Mixtape im YouTube-Modus nutzt, stimmt diesen Bedingungen zu.</p>
+    <p>Beim Laden der App sieht der Anbieter des Webspeichers wie bei jeder Website deine IP-Adresse.</p>
+    <h2>Öffentlicher Katalog</h2>
+    <p>Der Katalog mit Titeln, Interpreten und Links liegt offen im Netz. Wer die Adresse kennt, kann ihn lesen. Audiodateien gehören nicht dazu.</p>
+    <h2>Grenzen beim verdeckten Hören</h2>
+    <p>Im Modus „Alle raten mit“ meldet Mixtape dem Gerät nur „Mixtape, Verdeckte Karte“. Ob Sperrbildschirm, Autoradio oder Lautsprecher das übernehmen, entscheidet das Betriebssystem. Im YouTube-Modus kann dort der echte Titel stehen.</p>
+    <h2>Andere Karten</h2>
+    <p>Mixtape liest eigene Karten und direkte YouTube-Links. Original-Hitster-Karten werden nicht unterstützt, weil es dafür keine offene, dokumentierte Zuordnung gibt. Spotify scheidet aus, weil die Entwicklerregeln Musikquiz-Spiele ausschließen.</p>
+  </section>
+</main>
+
+<audio id="ton" preload="auto"></audio>
+<script type="module" src="js/ui/spiel.js"></script>
+<noscript>Mixtape braucht JavaScript.</noscript>
+</body>
+</html>
