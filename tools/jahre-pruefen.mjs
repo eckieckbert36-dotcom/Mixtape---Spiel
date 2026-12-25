@@ -12,19 +12,24 @@ const c = JSON.parse(fs.readFileSync(file, 'utf8'));
 const code = new Map(c.cards.map((k) => [k.songId, shortCode(k.code)]));
 const AGENT = 'Mixtape-Jahrespruefung/1.0 (https://github.com/eckieckbert36-dotcom/Mixtape---Spiel)';
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-const next = new Map();
+const next = new Map(), seen = {}, start = Date.now();
+const LIMIT = 20 * 60 * 1000; // danach wird mit dem gearbeitet, was da ist
 /** Hält den Mindestabstand je Dienst ein. MusicBrainz erlaubt eine Anfrage pro Sekunde. */
 async function get(url, gap) {
-  const host = new URL(url).host;
-  for (let i = 0; i < 5; i++) {
+  const host = new URL(url).host, stat = (seen[host] ??= {});
+  for (let i = 0; i < 4 && Date.now() - start < LIMIT; i++) {
     const w = (next.get(host) ?? 0) - Date.now();
     if (w > 0) await wait(w);
     next.set(host, Date.now() + gap);
+    let pause = 2000 * (i + 1), what;
     try {
-      const r = await fetch(url, { headers: { 'User-Agent': AGENT, Accept: 'application/json' }, signal: AbortSignal.timeout(20000) });
-      if (r.ok) return await r.json();
-    } catch { /* noch einmal */ }
-    await wait(3000 * (i + 1));
+      const r = await fetch(url, { headers: { 'User-Agent': AGENT, Accept: 'application/json' }, signal: AbortSignal.timeout(15000) });
+      what = r.status;
+      if (r.ok) { const d = await r.json(); if (!d.error) { stat.ok = (stat.ok ?? 0) + 1; return d; } what = d.error.code ?? 'fehler'; }
+      pause = Math.min(30000, Math.max(pause, 1000 * Number(r.headers.get('retry-after') ?? 0)));
+    } catch (e) { what = e.name; }
+    stat[what] = (stat[what] ?? 0) + 1;
+    next.set(host, Date.now() + pause);
   }
   return null;
 }
@@ -50,7 +55,7 @@ async function musicbrainz(s) {
 }
 const labels = new Map();
 async function wikidata(s) {
-  const who = tight(lead(s.artist)), ids = new Set(), api = 'https://www.wikidata.org/w/api.php?format=json&maxlag=10&';
+  const who = tight(lead(s.artist)), ids = new Set(), api = 'https://www.wikidata.org/w/api.php?format=json&';
   const names = [...new Set([s.title, s.title.replace(/\(.*?\)/g, ' ').trim(), s.title.split(' – ')[0]].map(q))];
   let answered = false;
   for (const n of names) for (const lang of ['en', 'de']) {
@@ -74,15 +79,17 @@ async function wikidata(s) {
   return { first: hits[0] ?? null, years: [...new Set(hits.map((h) => h.y))], count: hits.length };
 }
 const out = [];
-for (const s of c.songs) {
-  const [mb, wd] = [await musicbrainz(s), await wikidata(s)];
+const only = Number(process.env.ANZAHL ?? 0) || Infinity;
+for (const s of c.songs.slice(0, only)) {
+  const [mb, wd] = await Promise.all([musicbrainz(s), wikidata(s)]);
   const a = mb.first?.y ?? null, b = wd.first?.y ?? null;
   const verdict = a === s.year && b === s.year ? 'beide' : [a, b].some((y) => y !== null && y !== s.year) ? 'abweichung' : [a, b].includes(s.year) ? 'eine' : 'nichts';
   out.push({ card: code.get(s.id), songId: s.id, year: s.year, verdict, mb, wd });
 }
-if (process.argv[3]) fs.writeFileSync(process.argv[3], `[\n${out.map((x) => JSON.stringify(x)).join(',\n')}\n]\n`);
+if (process.argv[3]) fs.writeFileSync(process.argv[3], `[\n${JSON.stringify({ anfragen: seen, sekunden: Math.round((Date.now() - start) / 1000) })},\n${out.map((x) => JSON.stringify(x)).join(',\n')}\n]\n`);
 const pick = (v) => out.filter((x) => x.verdict === v).map((x) => x.card);
 const lines = [`${out.length} Jahreszahlen: ${pick('beide').length} von beiden Quellen bestätigt, ${pick('eine').length} von einer, ${pick('abweichung').length} mit Abweichung, ${pick('nichts').length} ohne Treffer.`];
 for (const [t, v] of [['Nur eine Quelle', 'eine'], ['Abweichung, bitte prüfen', 'abweichung'], ['Ohne Treffer', 'nichts']]) if (pick(v).length) lines.push(`${t}: ${pick(v).join(', ')}`);
 console.log(lines.join('\n'));
+console.log(`Anfragen: ${JSON.stringify(seen)}, ${Math.round((Date.now() - start) / 1000)} s`);
 if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `## Jahreszahlen\n\n${lines.join('\n\n')}\n`);
