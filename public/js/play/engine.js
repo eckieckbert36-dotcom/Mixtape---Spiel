@@ -158,7 +158,7 @@ export class Engine {
   }
 }
 
-const REASONS = {
+export const REASONS = {
   2: 'Video-ID wird nicht akzeptiert (Fehler 2)',
   100: 'Video gelöscht oder privat (Fehler 100)',
   101: 'Einbetten nicht erlaubt (Fehler 101)',

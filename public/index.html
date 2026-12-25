@@ -62,7 +62,7 @@
   <section class="ansicht" data-ansicht="modus" hidden>
     <h1>Wie wollt ihr hören?</h1>
     <div class="wahl">
-      <button class="karte" id="wahl-youtube"><strong>YouTube mit Spielleitung</strong><span>Eine Person bedient das Handy und sieht dabei möglicherweise die Lösung.</span></button>
+      <button class="karte" id="wahl-youtube"><strong>YouTube mit Spielleitung</strong><span>Nach dem Scan drehst du das Handy um, denn der Player zeigt die Lösung.</span></button>
       <button class="karte" id="wahl-lokal"><strong>Alle raten mit</strong><span>Mixtape spielt eigene Audiodateien von diesem Gerät, ohne Titel oder Cover zu zeigen.</span></button>
     </div>
     <p class="leise">Du kannst das jederzeit in den Einstellungen ändern.</p>
@@ -71,7 +71,7 @@
   <section class="ansicht" data-ansicht="youtube-ok" hidden>
     <h1>YouTube aktivieren</h1>
     <ul class="punkte">
-      <li><strong>Du siehst die Lösung.</strong> Der Player zeigt Titel, Bild oder Werbung. Halte den Bildschirm von der Gruppe weg. Auch Sperrbildschirm und Bluetooth-Anzeige können den Titel verraten.</li>
+      <li><strong>Du siehst die Lösung.</strong> Der Player zeigt Titel, Bild oder Werbung. Nach jedem Scan hast du 4 Sekunden, um das Handy umzudrehen. Auch Sperrbildschirm und Bluetooth-Anzeige können den Titel verraten.</li>
       <li><strong>Daten gehen an Google.</strong> Sobald eine Karte startet, erhält YouTube deine IP-Adresse, Angaben zu Browser und Gerät und das abgerufene Video und kann Cookies setzen.</li>
       <li><strong>Nötig sind Internet und ein sichtbarer Player.</strong> Werbung gehört dazu und lässt sich hier nicht überspringen.</li>
     </ul>
@@ -146,7 +146,7 @@
   <!-- Spiel -->
   <section class="ansicht spiel" data-ansicht="spiel" hidden>
     <div class="player" id="player" hidden></div>
-    <p class="leise playerhinweis" id="playerhinweis" hidden>Nur für die Spielleitung. Bildschirm wegdrehen.</p>
+    <p class="leise playerhinweis" id="playerhinweis" hidden></p>
     <div class="spielstand">
       <p class="kartenname" id="spiel-karte"></p>
       <p class="status" id="spiel-status" role="status" aria-live="polite"><svg aria-hidden="true"><use id="status-symbol" href="#s-haken"/></svg><span id="status-text"></span></p>
@@ -167,7 +167,7 @@
     <div class="loesung" id="loesung" hidden></div>
     <div class="daumen">
       <button class="textknopf" id="loesen">Lösung anzeigen</button>
-      <button class="knopf haupt" id="musik-start" hidden><svg aria-hidden="true"><use href="#s-play"/></svg>Musik starten</button>
+      <button class="knopf haupt" id="musik-start" hidden><svg aria-hidden="true"><use href="#s-play"/></svg><span id="musik-start-text">Musik starten</span></button>
       <div class="paar" id="steuerung">
         <button class="knopf still" id="pause"><svg aria-hidden="true"><use id="pause-symbol" href="#s-pause"/></svg><span id="pause-text">Pause</span></button>
         <button class="knopf still" id="vonvorn"><svg aria-hidden="true"><use href="#s-anfang"/></svg>Von vorn</button>
@@ -180,8 +180,10 @@
   <section class="ansicht scrollt" data-ansicht="einstellungen" hidden>
     <header class="kopf"><button class="rund" data-gehe="start" aria-label="Zurück"><svg><use href="#s-zurueck"/></svg></button><h1>Einstellungen</h1></header>
     <fieldset class="gruppe"><legend>Musikquelle</legend>
-      <label class="zeile"><input type="radio" name="modus" value="youtube"><span><strong>YouTube mit Spielleitung</strong><small>Eine Person bedient das Handy und sieht möglicherweise die Lösung.</small></span></label>
+      <label class="zeile"><input type="radio" name="modus" value="youtube"><span><strong>YouTube mit Spielleitung</strong><small>Der Player zeigt die Lösung. Handy umdrehen oder von der Gruppe weghalten.</small></span></label>
       <label class="zeile"><input type="radio" name="modus" value="lokal"><span><strong>Alle raten mit</strong><small>Eigene Audiodateien von diesem Gerät, ohne Titel oder Cover.</small></span></label>
+      <label class="zeile" id="umdrehen-zeile"><input type="checkbox" id="umdrehen"><span><strong>Zeit zum Umdrehen</strong><small>Die Musik startet 4 Sekunden nach dem Scan. Danach verschwindet der Player, so können alle mitraten.</small></span></label>
+      <button class="knopf still" id="zum-check">Kartencheck: Welche Karten laufen?</button>
       <button class="knopf still" id="zu-dateien">Audiodateien zuordnen</button>
     </fieldset>
     <fieldset class="gruppe"><legend>Abspieldauer</legend>
@@ -226,6 +228,28 @@
     </div>
     <p class="leise" id="datei-dauer"></p>
     <button class="knopf still" id="dateien-loeschen">Alle Zuordnungen löschen</button>
+  </section>
+
+  <!-- Kartencheck -->
+  <section class="ansicht scrollt" data-ansicht="check" hidden>
+    <header class="kopf"><button class="rund" data-gehe="einstellungen" aria-label="Zurück"><svg><use href="#s-zurueck"/></svg></button><h1>Kartencheck</h1></header>
+    <div id="check-ergebnis" class="stapel ergebnis" hidden></div>
+    <div id="check-start" class="stapel">
+      <p>Mixtape spielt jede Karte kurz und stumm an und merkt sich, was auf diesem Gerät läuft. Du siehst danach nur Kartennummern.</p>
+      <p class="wichtig">Der Player zeigt dabei die Titel. Leg das Handy nach dem Start mit dem Bildschirm nach unten und lass Mixtape geöffnet. Am Ende vibriert es lange.</p>
+      <div class="feld"><label for="check-edition">Edition</label><select id="check-edition"></select></div>
+      <label class="zeile"><input type="checkbox" id="check-offen" checked><span>Nur Karten ohne Ergebnis</span></label>
+      <p id="check-dauer" class="leise"></p>
+      <button class="knopf haupt" id="check-los">Kartencheck starten</button>
+      <p class="leise">Mit dem Start stimmst du zu, dass Mixtape diese Videos nacheinander automatisch bei YouTube anspielt.</p>
+    </div>
+    <div id="check-lauf" class="stapel" hidden>
+      <div class="player" id="check-player" hidden></div>
+      <p class="status" id="check-titel" role="status"></p>
+      <progress id="check-balken" max="1" value="0"></progress>
+      <p id="check-zahlen"></p>
+      <button class="knopf still" id="check-ende">Check beenden</button>
+    </div>
   </section>
 
   <!-- Hinweise -->

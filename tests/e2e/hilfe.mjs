@@ -38,7 +38,7 @@ export const YT_MOCK = `
     how() { return params()[this.id] || params()['*'] || 'ok'; }
     emit(s) { this.state = s; this.playing = s === 1; const n = cfg.players.filter(p => p.playing).length; cfg.maxPlaying = Math.max(cfg.maxPlaying, n); this.opt.events.onStateChange({ target: this, data: s }); }
     begin(gesture) {
-      const g = ++this.gen, how = this.how(); cfg.log.push(['start', this.id, how]);
+      const g = ++this.gen, how = this.how(); cfg.log.push(['start', this.id, how, !!this.muted, this.f.getBoundingClientRect().height]);
       const later = (ms, fn) => setTimeout(() => { if (g === this.gen) fn(); }, ms);
       if (/^err/.test(how) && this.lost) { this.lost = false; return; } // zu früh gestartet, Meldung verloren
       if (/^err/.test(how)) { later(120, () => { this.state = -1; this.opt.events.onStateChange({ data: -1 }); this.opt.events.onError({ data: Number(how.slice(3)) }); }); return; }
@@ -52,6 +52,7 @@ export const YT_MOCK = `
     pauseVideo() { if (this.playing || this.state === 3) { this.gen++; this.emit(2); } }
     stopVideo() { this.gen++; this.playing = false; this.state = 5; cfg.log.push(['stopp', this.id]); }
     seekTo(t) { this.t = t; }
+    mute() { this.muted = true; } unMute() { this.muted = false; }
     getCurrentTime() { return this.t; } getDuration() { return 200; } getPlayerState() { return this.state; }
     getVideoUrl() { return 'https://www.youtube.com/watch?v=' + this.id; }
   }
@@ -97,7 +98,7 @@ export async function handy(browser, url, { settings = { mode: 'youtube', youtub
   await page.addInitScript(({ s, y }) => {
     if (s && !localStorage.getItem('mixtape.einstellungen')) localStorage.setItem('mixtape.einstellungen', JSON.stringify(s));
     if (!sessionStorage.getItem('yt')) sessionStorage.setItem('yt', JSON.stringify(y));
-  }, { s: settings, y: yt });
+  }, { s: settings && { flip: 0, ...settings }, y: yt });
   await page.goto(url + p);
   await page.waitForSelector('html[data-bereit]');
   page.phase = (name, timeout = 15000) => page.waitForFunction((n) => n === document.querySelector('[data-ansicht="spiel"]')?.dataset.phase && !document.querySelector('[data-ansicht="spiel"]').hidden, name, { timeout });

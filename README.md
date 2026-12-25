@@ -46,7 +46,7 @@ Ein ungültiger Katalog bricht den Ablauf ab, die alte Fassung bleibt online.
 2. Karte in den Rahmen halten. Danach *Pause*, *Von vorn* oder *Nächste Karte*.
 3. Karte umdrehen, oder *Lösung anzeigen* zweimal antippen.
 
-- **YouTube mit Spielleitung:** Eine Person hält das Handy von der Gruppe weg. Der Player zeigt Titel und Werbung, auch Sperrbildschirm und Bluetooth-Anzeige können den Titel verraten. Startet kein Ton, tippe auf *Musik starten* oder direkt auf den Player.
+- **YouTube mit Spielleitung:** Nach dem Scan hast du 4 Sekunden, um das Handy umzudrehen. Dann erscheint der Player und die Musik startet. Ist die Zeit um, vibriert das Handy und der Player verschwindet. So können alle mitraten. Abschalten lässt sich das unter *Einstellungen → Zeit zum Umdrehen*. Solange Musik läuft, bleibt der Player sichtbar, das verlangt YouTube. Auch Sperrbildschirm und Bluetooth-Anzeige können den Titel verraten. Startet kein Ton, tippe auf *Musik starten* oder direkt auf den Player.
 - **Alle raten mit:** Vorher unter *Einstellungen → Audiodateien zuordnen* eigene Dateien auswählen. `M01-0007.mp3` wird von selbst zugeordnet. Mixtape legt eine Kopie im Browser ab, nach einem Neustart ist keine neue Auswahl nötig. Der Browser darf diesen Speicher räumen, vor allem im privaten Modus und auf dem iPhone, wenn Mixtape nicht auf dem Home-Bildschirm liegt.
 - **Installieren:** Android, Chrome: Menü → *App installieren*. iPhone, Safari: *Teilen → Zum Home-Bildschirm*.
 - **Alte Karten:** Die zwölf vorhandenen Karten mit YouTube-Link funktionieren in Mixtape weiter, auch nach einem Quellentausch. Die normale Handykamera öffnet weiterhin den gedruckten Link.
@@ -54,7 +54,14 @@ Ein ungültiger Katalog bricht den Ablauf ab, die alte Fassung bleibt online.
 ## Musiklink tauschen
 
 *Verwaltung → Karten → Song anklicken*. Neue Quelle eintragen, *Vorhören*, nach oben schieben, *Speichern*, veröffentlichen. QR-Codes und Altkennungen bleiben gleich.
-Läuft beim Spielen eine Quelle nicht, speicherst du am Handy unter *Einstellungen* einen Bericht und lädst ihn in der Verwaltung unter *Prüfen*.
+
+**Kartencheck ohne Spoiler:** *Einstellungen → Kartencheck* am Handy spielt jede Karte kurz und stumm an. Leg das Handy dabei mit dem Bildschirm nach unten. Am Ende stehen dort nur Kartennummern. Rechne mit etwa 5 Sekunden je Karte. Der Check gilt nur für dieses Handy und dieses Land. Quellen, die hier nicht liefen, probiert Mixtape beim Spielen zuletzt.
+Läuft eine Quelle nicht, speicherst du am Handy unter *Einstellungen* einen Bericht und lädst ihn in der Verwaltung unter *Prüfen*.
+
+## Editionen
+
+Jede Edition ist ein eigener Kartensatz mit eigenem Kürzel, zum Beispiel `DHH` für Deutscher Hip-Hop oder `S80` für die 80er. Je Edition passen 12 Karten auf einen A4-Bogen. Spielt mit einer Edition oder mischt mehrere, beim Scannen ist keine Auswahl nötig.
+Die Kartennummern sind gemischt vergeben und verraten kein Jahr.
 
 ## Songs importieren, Backup
 
@@ -74,7 +81,7 @@ Die neuen Codes (`MIX1-M01-0001`) sind für Mixtape gedacht, andere Karten-Apps 
 - **YouTube:** braucht Internet, kann Werbung zeigen, Videos sperren oder regional blockieren. Auf dem iPhone kann je Karte ein zusätzlicher Tipp nötig sein.
 - **QR-Decoder:** Android-Chrome bringt eine eigene Erkennung mit, das iPhone nutzt den mitgelieferten Decoder in `public/js/core/qr-decode.js`. Er ist für Mixtape geschrieben und nicht aus einer gepflegten Fremdbibliothek übernommen. Ein Tausch, etwa gegen `zxing-wasm`, betrifft nur `public/js/scan/decoder-worker.js`.
 - **Nicht enthalten:** Original-Hitster-Karten (keine offene, dokumentierte Zuordnung gefunden) und Spotify (die Entwicklerregeln schließen Quizspiele aus).
-- **Regelmäßige Linkprüfung:** nicht eingebaut. Der zulässige Weg wäre die YouTube Data API mit eigenem Schlüssel außerhalb der Webseite. Prüfe vorher Kontingent und Bedingungen.
+- **Regelmäßige Linkprüfung:** Jeden Montag fragt GitHub bei YouTube (oEmbed) nach, ob die Videos noch da und zum Einbetten freigegeben sind. Es wird nichts abgespielt. Hat eine Karte gar keine Quelle mehr, schlägt der Ablauf *Links prüfen* fehl und nennt die Kartennummer. Sperren für einzelne Länder erkennt nur der Kartencheck.
 
 ## Aufbau
 

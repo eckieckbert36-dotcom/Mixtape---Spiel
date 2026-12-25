@@ -7,10 +7,12 @@ Umgebung der automatischen Tests: Linux-Server ohne Kamera, Lautsprecher und Zug
 
 | Art | Umfang | Ergebnis |
 |---|---|---|
-| Unit-Tests | Codes, Linkprüfung, Katalog, CSV, Wiedergabesteuerung, QR, Werkzeuge | 43 von 43 |
+| Unit-Tests | Codes, Linkprüfung, Katalog, CSV, Wiedergabesteuerung, QR, Werkzeuge | 48 von 48 |
 | Browsertests Spiel | echter Browser, simulierte Kamera, nachgebauter YouTube-Player, echte Wiedergabe lokaler Dateien | 29 von 29 |
+| Browsertests Umdrehen und Kartencheck | echter Browser, nachgebauter YouTube-Player | 6 von 6 |
 | Browsertests Verwaltung | echter Browser, von der Änderung bis zum zweiten Gerät | 8 von 8 |
 | Druck | 12 PDFs, QR-Codes aus gerenderten Pixeln mit OpenCV und ZBar gelesen | 153 von 153 Karten |
+| Druckdatei der 12 neuen Editionen | 24 Seiten, QR-Code vorn gegen Jahr, Titel und Interpret der Rückseite | 144 von 144 Karten |
 
 „Simulierte Kamera“ heißt: Chromium bekommt über die normale Kameraschnittstelle Videobilder mit schräg liegenden, verrauschten Karten. Die neuen Karten stammen aus dem gerenderten PDF, die alten Codes aus einem fremden QR-Encoder.
 
@@ -38,7 +40,13 @@ Umgebung der automatischen Tests: Linux-Server ohne Kamera, Lautsprecher und Zug
 
 Kein Bild wurde falsch gelesen.
 
-### Die zwölf Video-IDs
+### Katalog Version 2
+
+156 Karten in 13 Editionen mit 195 Quellen. Am 25.12.2026 hat GitHub alle Quellen über YouTubes oEmbed abgefragt: Alle Videos sind vorhanden und zum Einbetten freigegeben. Titel und Kanal passen, vier Abweichungen habe ich einzeln geprüft (bürgerlicher Name, ausgeschriebene Abkürzung, Filmtitel).
+**Nicht geprüft:** ob die Videos in Deutschland laufen, ob ein Video mit Sprache oder Geräuschen beginnt, und der Klang. Ich konnte nichts anhören. Bei älteren Titeln kann eine Quelle eine spätere Aufnahme derselben Gruppe sein.
+**Jahreszahlen:** Sie stammen aus Allgemeinwissen und stehen auf „offen“. Fünf neue Titel stehen auf „zu prüfen“, weil Album und Single in verschiedenen Jahren erschienen.
+
+### Die zwölf ersten Video-IDs
 
 Am 25.12.2026 lieferte YouTubes oEmbed-Schnittstelle zu allen zwölf IDs Titel und Kanal, beide passen zum Datensatz. Bei Karte 5 heißt der Kanal „Pierre Baigorry“, das ist der bürgerliche Name von Peter Fox.
 Das belegt Existenz und Zuordnung, **nicht** die Abspielbarkeit in Deutschland. Alle Quellen stehen deshalb auf „ungeprüft“.
@@ -55,11 +63,13 @@ Adresse: https://eckieckbert36-dotcom.github.io/Mixtape---Spiel/, geöffnet mit 
 - Erste Rückmeldung von einem Android-Handy: Karte 7 wurde erkannt. Weil der Modus „Alle raten mit“ aktiv war, fehlte dort der Weg zur Musikquelle. Er ist jetzt ergänzt.
 - Ebenfalls behoben: Ein App-Update konnte die Seite neu laden, wenn direkt nach dem Start schon eine Runde begonnen hatte. In 70 von 70 Versuchen kam die neue Version nach Schließen und erneutem Öffnen an. Beim bloßen Neuladen im selben Tab hält Chromium manchmal noch die alte Version.
 
+- Zweite Rückmeldung vom selben Handy: YouTube läuft, aber nicht bei allen zwölf Karten. Alle zwölf haben jetzt zusätzlich das offizielle Video als Ersatzquelle.
+
 ## Offen, nur mit echten Geräten möglich
 
 Bitte nach der Veröffentlichung auf einem Android-Handy mit Chrome und einem iPhone mit Safari prüfen:
 
-1. Alle zwölf vorhandenen Karten scannen. Läuft der richtige Song? Wie lange dauert der Start?
+1. Den Kartencheck für alle 156 Karten laufen lassen. Vibriert es am Ende? Bleibt der Bildschirm mit der Vorderseite nach unten an?
 2. Startet YouTube ohne zusätzlichen Tipp? Auf dem iPhone rechne ich mit einem Tipp je Karte.
 3. 30 Scans am Stück, dabei Gerät, Browser, Startzeiten und Eingriffe notieren.
 4. Werbung vor dem Song: Zählt das Zeitlimit erst ab der Musik?

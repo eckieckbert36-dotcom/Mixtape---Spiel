@@ -1,0 +1,16 @@
+# Prüft einmal pro Woche über YouTubes oEmbed-Auskunft, ob die Videos noch da und zum Einbetten
+# freigegeben sind. Spielt nichts ab. Der Bericht nennt nur Kartennummern. GitHub meldet sich
+# per E-Mail, wenn eine Karte gar keine Quelle mehr hat. Von Hand: Actions, „Links prüfen“, Run workflow.
+name: Links prüfen
+on:
+  workflow_dispatch: {}
+  schedule: [{ cron: '17 6 * * 1' }]
+permissions: { contents: read }
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node tools/links-pruefen.mjs

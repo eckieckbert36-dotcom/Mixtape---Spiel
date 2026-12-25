@@ -42,7 +42,7 @@ export const kv = {
 };
 
 const KEY = 'mixtape.einstellungen';
-const DEFAULTS = { mode: null, limit: 30, youtubeOk: false, cameraOk: false, edition: null, cameraId: null, testTone: false, useDraft: false };
+const DEFAULTS = { mode: null, limit: 30, youtubeOk: false, cameraOk: false, edition: null, cameraId: null, testTone: false, useDraft: false, flip: 4 };
 let cache = null;
 export const settings = {
   get all() {

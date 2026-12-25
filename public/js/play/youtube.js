@@ -28,12 +28,16 @@ export function errorKind(code) {
 export class YouTubeAdapter {
   needsNetwork = true;
 
-  constructor(box) {
+  constructor(box, { muted = false } = {}) {
     this.box = box; // Element, in dem der Player sitzt
+    this.muted = muted; // nur der Kartencheck läuft stumm
     this.player = null;
     this.ready = false;
     this.job = null;
   }
+
+  /** Holt die Schnittstelle vorab, damit nach der Pause sofort Musik kommt. Spielt nichts ab. */
+  warm() { loadApi().catch(() => {}); }
 
   load(source, cb) {
     const job = { source, cb, loadedAt: 0, changed: false };
@@ -68,6 +72,8 @@ export class YouTubeAdapter {
       events: {
         onReady: () => {
           this.ready = true;
+          // YouTube merkt sich die Lautstärke. Der Spielplayer soll nach einem Check nicht stumm bleiben.
+          if (this.muted) this.player.mute(); else this.player.unMute();
           const now = this.job;
           if (!now) return this.player.stopVideo();
           if (now !== job) return this.player.loadVideoById({ videoId: now.source.videoId, startSeconds: now.source.start || 0 });
