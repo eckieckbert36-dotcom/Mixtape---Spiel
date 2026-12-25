@@ -83,8 +83,10 @@ async function wikidata(s) {
   return { first: hits[0] ?? null, years: [...new Set(hits.map((h) => h.y))], count: hits.length };
 }
 const out = [];
-const only = Number(process.env.ANZAHL ?? 0) || Infinity;
-for (const s of c.songs.slice(0, only)) {
+// KARTEN="S80-0001 PAR-0002" oder KARTEN=S80 prüft nur diese Karten.
+const only = (process.env.KARTEN ?? '').toUpperCase().split(/[\s,]+/).filter(Boolean);
+const active = new Set(c.cards.filter((k) => k.status === 'aktiv').map((k) => k.songId));
+for (const s of c.songs.filter((x) => active.has(x.id) && (!only.length || only.some((k) => code.get(x.id) === k || code.get(x.id).startsWith(`${k}-`))))) {
   const [mb, wd] = await Promise.all([process.env.NUR === 'wikidata' ? {} : musicbrainz(s), wikidata(s)]);
   const a = mb.single?.y === s.year ? s.year : mb.first?.y ?? null, b = wd.first?.y ?? null;
   const verdict = a === s.year && b === s.year ? 'beide' : [a, b].some((y) => y !== null && y !== s.year) ? 'abweichung' : [a, b].includes(s.year) ? 'eine' : 'nichts';

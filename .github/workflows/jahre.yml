@@ -14,7 +14,5 @@ jobs:
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          NUR=wikidata node tools/jahre-pruefen.mjs public/katalog/katalog.json vorbereitung/jahre-wikidata.json
-          git add vorbereitung/jahre-wikidata.json && git commit -m "Jahresprüfung, Teil 1 [skip ci]" && git push
-          node tools/jahre-pruefen.mjs public/katalog/katalog.json vorbereitung/jahre.json
-          git add vorbereitung/jahre.json && git commit -m "Jahresprüfung, Teil 2 [skip ci]" && git push
+          KARTEN=PAR-0013 node tools/jahre-pruefen.mjs vorbereitung/entwurf.json vorbereitung/jahre-neu.json
+          git add vorbereitung/jahre-neu.json && git commit -m "Jahresprüfung Ersatzkarte [skip ci]" && git push
