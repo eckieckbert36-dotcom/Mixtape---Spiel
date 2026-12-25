@@ -41,7 +41,14 @@ export const YT_MOCK = `
       const g = ++this.gen, how = this.how(); cfg.log.push(['start', this.id, how, !!this.muted, this.f.getBoundingClientRect().height]);
       const later = (ms, fn) => setTimeout(() => { if (g === this.gen) fn(); }, ms);
       if (/^err/.test(how) && this.lost) { this.lost = false; return; } // zu früh gestartet, Meldung verloren
-      if (/^err/.test(how)) { later(120, () => { this.state = -1; this.opt.events.onStateChange({ data: -1 }); this.opt.events.onError({ data: Number(how.slice(3)) }); }); return; }
+      // Reihenfolge wie beim echten Player am 25.12.2026: erstes Video sofort Fehler, jedes weitere -1, 3, Fehler, -1.
+      if (/^err/.test(how)) {
+        if (cfg.players[0] === this && !this.later) { this.later = true; later(80, () => { this.state = -1; this.opt.events.onError({ data: Number(how.slice(3)) }); }); return; }
+        later(20, () => { this.emit(-1); this.emit(3); });
+        later(100, () => { this.opt.events.onError({ data: Number(how.slice(3)) }); this.emit(-1); });
+        return;
+      }
+      this.later = true;
       if (how === 'langsam') { later(100, () => this.emit(3)); return; }
       if (how === 'blockiert' && !gesture) { later(120, () => { this.emit(-1); this.opt.events.onAutoplayBlocked({ target: this }); }); return; }
       if (how === 'spaeterFehler') { setTimeout(() => this.opt.events.onError({ data: 150 }), 700); }

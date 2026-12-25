@@ -105,6 +105,8 @@ export class YouTubeAdapter {
     if (!this.#current()) return;
     const { cb } = this.job;
     this.job.changed = true;
+    if (s === 1) this.job.failed = undefined;
+    if (s === -1 && this.job.failed !== undefined) return this.#judge(this.job, 400);
     if (s === 1) cb.playing();
     else if (s === 2) cb.paused();
     else if (s === 3) cb.buffering();
@@ -115,14 +117,18 @@ export class YouTubeAdapter {
     const job = this.job;
     this.log(`Fehler ${code}, Zustand ${this.#state()}, ${this.#current() ? 'aktuell' : 'anderes Video'}`);
     if (!job) return;
-    const accept = () => {
-      if (this.job === job && this.#current() && ![1, 3].includes(this.#state())) job.cb.error(errorKind(code), code);
-    };
-    // Direkt nach einem Wechsel kann noch ein Fehler des alten Videos eintreffen.
-    // Dann kurz warten und nur gelten lassen, wenn das neue Video nicht läuft.
-    const age = performance.now() - job.loadedAt;
-    if (!job.changed && age < 400) setTimeout(accept, 400 - age);
-    else accept();
+    // Beim ersten Video steht der Player dann auf -1. Bei jedem weiteren meldet YouTube den Fehler
+    // noch während des Ladens (Zustand 3) und geht erst danach auf -1. Umgekehrt kann direkt nach
+    // einem Wechsel ein Fehler des alten Videos eintreffen. Deshalb kurz warten und nur gelten
+    // lassen, wenn das neue Video dann weder lädt noch läuft.
+    job.failed = code;
+    this.#judge(job, job.changed || performance.now() - job.loadedAt >= 400 ? 0 : 400);
+  }
+
+  #judge(job, ms) {
+    setTimeout(() => {
+      if (this.job === job && job.failed !== undefined && this.#current() && ![1, 3].includes(this.#state())) { const code = job.failed; job.failed = undefined; job.cb.error(errorKind(code), code); }
+    }, ms);
   }
 
   play() { if (this.ready) this.player.playVideo(); }

@@ -64,6 +64,7 @@ Adresse: https://eckieckbert36-dotcom.github.io/Mixtape---Spiel/, geöffnet mit 
 - Ebenfalls behoben: Ein App-Update konnte die Seite neu laden, wenn direkt nach dem Start schon eine Runde begonnen hatte. In 70 von 70 Versuchen kam die neue Version nach Schließen und erneutem Öffnen an. Beim bloßen Neuladen im selben Tab hält Chromium manchmal noch die alte Version.
 
 - Kartencheck auf der veröffentlichten Seite mit echtem YouTube-Player gestartet: Der Player erscheint, Ablehnungen werden erkannt und gezählt. Weil YouTube diesem Testbrowser alles verweigert, ist der Erfolgsfall nur mit nachgebautem Player geprüft. Daraus entstand eine Sicherung: Werden die ersten sechs Karten alle abgelehnt, stoppt der Check und meldet nichts als defekt.
+- Dabei gefunden und behoben: Ab dem zweiten Video meldet der echte Player eine Sperre noch während des Ladens. Mixtape verwarf die Meldung, deshalb sprang die Ersatzquelle nicht ein und die Karte blieb bei „Musik wird geladen“ stehen. Der nachgebaute Player verhält sich jetzt genauso. Mit der alten Fassung fallen die Tests dafür durch, mit der neuen bestehen sie.
 - Zweite Rückmeldung vom selben Handy: YouTube läuft, aber nicht bei allen zwölf Karten. Alle zwölf haben jetzt zusätzlich das offizielle Video als Ersatzquelle.
 
 ## Offen, nur mit echten Geräten möglich
