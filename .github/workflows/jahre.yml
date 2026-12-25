@@ -6,14 +6,15 @@ permissions: { contents: write }
 jobs:
   jahre:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 58
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: |
-          ANZAHL=6 node tools/jahre-pruefen.mjs public/katalog/katalog.json vorbereitung/jahre.json
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add vorbereitung/jahre.json
-          git commit -m "Jahresprüfung [skip ci]" && git push
+          NUR=wikidata node tools/jahre-pruefen.mjs public/katalog/katalog.json vorbereitung/jahre-wikidata.json
+          git add vorbereitung/jahre-wikidata.json && git commit -m "Jahresprüfung, Teil 1 [skip ci]" && git push
+          node tools/jahre-pruefen.mjs public/katalog/katalog.json vorbereitung/jahre.json
+          git add vorbereitung/jahre.json && git commit -m "Jahresprüfung, Teil 2 [skip ci]" && git push

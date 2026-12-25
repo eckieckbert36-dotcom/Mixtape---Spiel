@@ -13,15 +13,15 @@ const code = new Map(c.cards.map((k) => [k.songId, shortCode(k.code)]));
 const AGENT = 'Mixtape-Jahrespruefung/1.0 (https://github.com/eckieckbert36-dotcom/Mixtape---Spiel)';
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const next = new Map(), seen = {}, start = Date.now();
-const LIMIT = 20 * 60 * 1000; // danach wird mit dem gearbeitet, was da ist
+const LIMIT = 50 * 60 * 1000; // danach wird mit dem gearbeitet, was da ist
 /** Hält den Mindestabstand je Dienst ein. MusicBrainz erlaubt eine Anfrage pro Sekunde. */
 async function get(url, gap) {
   const host = new URL(url).host, stat = (seen[host] ??= {});
-  for (let i = 0; i < 4 && Date.now() - start < LIMIT; i++) {
+  for (let i = 0; i < 8 && Date.now() - start < LIMIT; i++) {
     const w = (next.get(host) ?? 0) - Date.now();
     if (w > 0) await wait(w);
     next.set(host, Date.now() + gap);
-    let pause = 2000 * (i + 1), what;
+    let pause = Math.min(8000, 1500 * (i + 1)), what;
     try {
       const r = await fetch(url, { headers: { 'User-Agent': AGENT, Accept: 'application/json' }, signal: AbortSignal.timeout(15000) });
       what = r.status;
@@ -44,11 +44,15 @@ async function musicbrainz(s) {
   const want = titles(s.title), who = tight(lead(s.artist)), hits = [];
   const same = (t, credit) => want.some((w) => titles(t).includes(w)) && (credit ?? []).some((x) => { const n = tight(x.name ?? x.artist?.name ?? ''), a = tight(x.artist?.name ?? ''); return [n, a].some((y) => y && (y.includes(who) || who.includes(y))); });
   const name = q(s.title.replace(/\(.*?\)/g, ' ').split(' – ')[0].trim()), artist = q(lead(s.artist));
-  const rec = await get(`https://musicbrainz.org/ws/2/recording?fmt=json&limit=100&query=${encodeURIComponent(`recording:"${name}" AND artist:"${artist}"`)}`, 1150);
+  // Zuerst die Single. Nur wenn sie fehlt oder abweicht, kommen alle Aufnahmen dazu. Das spart Anfragen.
   const rg = await get(`https://musicbrainz.org/ws/2/release-group?fmt=json&limit=50&query=${encodeURIComponent(`releasegroup:"${name}" AND artist:"${artist}"`)}`, 1150);
-  if (!rec && !rg) return { failed: true };
-  for (const r of rec?.recordings ?? []) if (same(r.title, r['artist-credit']) && !/live|cover|karaoke/i.test(r.disambiguation ?? '') && year(r['first-release-date'])) hits.push({ y: year(r['first-release-date']), date: r['first-release-date'], url: `https://musicbrainz.org/recording/${r.id}` });
   for (const r of rg?.['release-groups'] ?? []) if (same(r.title, r['artist-credit']) && year(r['first-release-date'])) hits.push({ y: year(r['first-release-date']), date: r['first-release-date'], single: r['primary-type'] === 'Single', url: `https://musicbrainz.org/release-group/${r.id}` });
+  let rec = null;
+  if (!hits.some((h) => h.single && h.y === s.year)) {
+    rec = await get(`https://musicbrainz.org/ws/2/recording?fmt=json&limit=100&query=${encodeURIComponent(`recording:"${name}" AND artist:"${artist}"`)}`, 1150);
+    for (const r of rec?.recordings ?? []) if (same(r.title, r['artist-credit']) && !/live|cover|karaoke/i.test(r.disambiguation ?? '') && year(r['first-release-date'])) hits.push({ y: year(r['first-release-date']), date: r['first-release-date'], url: `https://musicbrainz.org/recording/${r.id}` });
+  }
+  if (!rec && !rg) return { failed: true };
   hits.sort((a, b) => a.date.localeCompare(b.date));
   const single = hits.find((h) => h.single);
   return { first: hits[0] ?? null, single: single ?? null, years: [...new Set(hits.map((h) => h.y))].slice(0, 6), count: hits.length };
@@ -81,8 +85,8 @@ async function wikidata(s) {
 const out = [];
 const only = Number(process.env.ANZAHL ?? 0) || Infinity;
 for (const s of c.songs.slice(0, only)) {
-  const [mb, wd] = await Promise.all([musicbrainz(s), wikidata(s)]);
-  const a = mb.first?.y ?? null, b = wd.first?.y ?? null;
+  const [mb, wd] = await Promise.all([process.env.NUR === 'wikidata' ? {} : musicbrainz(s), wikidata(s)]);
+  const a = mb.single?.y === s.year ? s.year : mb.first?.y ?? null, b = wd.first?.y ?? null;
   const verdict = a === s.year && b === s.year ? 'beide' : [a, b].some((y) => y !== null && y !== s.year) ? 'abweichung' : [a, b].includes(s.year) ? 'eine' : 'nichts';
   out.push({ card: code.get(s.id), songId: s.id, year: s.year, verdict, mb, wd });
 }
