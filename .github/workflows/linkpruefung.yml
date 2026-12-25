@@ -16,8 +16,8 @@ jobs:
         run: node tools/links-pruefen.mjs
       - if: github.ref_name == 'vorbereitung'
         run: |
-          node vorbereitung/kandidaten.mjs
-          node tools/links-pruefen.mjs vorbereitung/kandidaten.json vorbereitung/ergebnis.json
+          true
+          node tools/links-pruefen.mjs vorbereitung/entwurf.json vorbereitung/ergebnis.json
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add vorbereitung/ergebnis.json
